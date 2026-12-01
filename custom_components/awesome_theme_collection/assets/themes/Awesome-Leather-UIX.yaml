@@ -1,6 +1,6 @@
 # Erstellt mit HATG v1.3.2
-# Theme: Awesome-Leather-UIX (v1.4.1 by lSi) – Grundfarbe #0A5CFF, Akzent #BA4B00, Karten-Radius 10px
-# Generiert am 2026-11-25
+# Theme: Awesome-Leather-UIX (v1.5.0 by lSi) – Grundfarbe #0A5CFF, Akzent #BA4B00, Karten-Radius 10px
+# Generiert am 2026-11-30
 
 Awesome-Leather-UIX:
   # UIX (theme-global; muss auf Theme-Ebene stehen, nicht unter modes.light/dark)
@@ -109,11 +109,15 @@ Awesome-Leather-UIX:
         border: none !important;
         box-shadow: none !important;
       }
+      :host(hui-heading-card) .content .heading {
+        font-family: var(--custom-font-family-heading) !important;
+      }
       .bubble-header {
         .bubble-name {
           font-size: var(--ha-font-size-xl) !important;
           line-height: 22px !important;
           color: var(--ha-heading-card-title-color) !important;
+          font-family: var(--custom-font-family-heading) !important;
         }
         .bubble-main-icon {
           color: var(--ha-heading-card-title-color) !important;
@@ -323,10 +327,12 @@ Awesome-Leather-UIX:
     }
     ha-tab-group-tab {
       font-size: var(--toolbar-item-fontsize) !important;
+      font-family: var(--custom-font-family-header) !important;
       color: var(--toolbar-item-text-color) !important;
     }
     ha-tab-group-tab[active] {
       font-size: var(--toolbar-item-selected-fontsize) !important;
+      font-family: var(--custom-font-family-header) !important;
       color: var(--toolbar-item-selected-text-color) !important;
     }
     /* HATG:UIX:eigene-toolbar-mit-schatten:END */
@@ -358,10 +364,12 @@ Awesome-Leather-UIX:
     ha-list-item-button.selected .item-text {
       color: var(--sidebar-item-selected-text-color) !important;
       font-size: var(--sidebar-item-selected-fontsize) !important;
+      font-family: var(--custom-font-family-sidebar) !important;
     }
     ha-list-item-button .item-text {
       color: var(--sidebar-item-text-color) !important;
       font-size: var(--sidebar-item-fontsize) !important;
+      font-family: var(--custom-font-family-sidebar) !important;
       margin-left: calc((var(--mdc-icon-size) - 24px) / 2);
     }
     ha-list-item-button ha-icon {
@@ -390,6 +398,7 @@ Awesome-Leather-UIX:
       font-size: 0 !important;
     }
     .menu .title::after {
+      font-family: var(--custom-font-family-sidebar) !important;
       content: "Home Assistant"/* ATC_SIDEBAR_TITLE_METAL */ !important;
       font-size: var(--ha-font-size-xl, 20px); !important;
       color: var(--sidebar-item-text-color) !important;
@@ -652,7 +661,7 @@ Awesome-Leather-UIX:
 
       # HA-Grundgerüst / Card
       card-background-color: "#D0D0D0"
-      ha-card-background: "#E3E3E3"
+      ha-card-background: "var(--card-background-color)"
       ha-card-background-color: "#E3E3E3"
       wa-color-surface-raised: "#E0E0E0"
       ha-card-border-color: "rgba(0, 0, 0, 0.2)"
@@ -662,7 +671,7 @@ Awesome-Leather-UIX:
       table-row-background-color: "#E0E0E0"
       table-row-alternative-background-color: "#D3D3D3"
       ha-card-header-color: "var(--primary-text-color)"
-      ha-card-header-font-family: "inherit"
+      ha-card-header-font-family: "var(--custom-font-family-heading)"
       ha-card-header-font-size: "var(--ha-font-size-2xl)"
 
       # HA-Grundgerüst / Hintergründe
@@ -1110,12 +1119,14 @@ Awesome-Leather-UIX:
       ha-animation-duration-slow: "250ms"
 
       # HA-Grundgerüst / Schrift & Typografie
-      primary-font-family: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      ha-font-family-body: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      ha-font-family-heading: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      ha-font-family-longform: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      ha-font-family-code: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      mdc-typography-font-family: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
+      custom-font-family-primary: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif" # ATC_FONT_FAMILY_PRIMARY_LEATHER
+      custom-font-family-heading: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif" # ATC_FONT_FAMILY_HEADING_LEATHER
+      primary-font-family: "var(--custom-font-family-primary)"
+      ha-font-family-body: "var(--custom-font-family-primary)"
+      ha-font-family-heading: "var(--custom-font-family-heading)"
+      ha-font-family-longform: "var(--custom-font-family-primary)"
+      ha-font-family-code: "var(--custom-font-family-primary)"
+      mdc-typography-font-family: "var(--custom-font-family-primary)"
       mdc-typography-subtitle1-font-size: "var(--ha-font-size-m)"
       ha-font-size-scale: "1"
       ha-font-size-xs: "11px" # ATC_FONT_SIZE_XS
@@ -1344,7 +1355,7 @@ Awesome-Leather-UIX:
       tile-icon-opacity: "0.0"
       ha-transition-property: "transform, opacity"
       default-card-border-radius: "10px" # ATC_CARD_BORDER_RADIUS_LEATHER
-      default-card-sub-border-radius: "calc(var(--default-card-border-radius) - 4px)"
+      default-card-sub-border-radius: "calc(var(--default-card-border-radius) - 2px)"
       control-select-menu-border-radius: "var(--default-card-sub-border-radius)"
       mush-control-border-radius: "var(--default-card-sub-border-radius)"
       mush-slider-border-radius: "var(--default-card-sub-border-radius)"
@@ -1358,8 +1369,10 @@ Awesome-Leather-UIX:
       control-set-background: "On" # ATC_CONTROL_SET_BACKGROUND_LEATHER
       sidebar-item-fontsize: "18px" # ATC_SIDEBAR_ITEM_FONTSIZE_LEATHER
       sidebar-item-selected-fontsize: "20px" # ATC_SIDEBAR_ITEM_SELECTED_FONTSIZE_LEATHER
+      custom-font-family-sidebar: "var(--custom-font-family-primary)" # ATC_SIDEBAR_FONT_FAMILY_LEATHER
       toolbar-item-fontsize: "18px" # ATC_TOOLBAR_ITEM_FONTSIZE_LEATHER
       toolbar-item-selected-fontsize: "18px" # ATC_TOOLBAR_ITEM_SELECTED_FONTSIZE_LEATHER
+      custom-font-family-header: "var(--custom-font-family-primary)" # ATC_TOOLBAR_FONT_FAMILY_LEATHER
       sidebar-item-text-color: "#202020" # ATC_SIDEBAR_ITEM_TEXT_COLOR_LIGHT_LEATHER
       sidebar-item-selected-text-color: "#EEEEEE" # ATC_SIDEBAR_ITEM_SELECTED_TEXT_COLOR_LIGHT_LEATHER
       sidebar-wallpaper: "linear-gradient(90deg, rgba(244, 244, 244, 0.6), rgba(244, 244, 244, 0.6))/* ATC_SIDEBAR_BACKGROUND_COLOR_LIGHT_LEATHER */, url('/local/wallpaper/leather2_light.jpg') /* ATC_SIDEBAR_BACKGROUND_LIGHT_LEATHER */ center / cover no-repeat"
@@ -1416,7 +1429,7 @@ Awesome-Leather-UIX:
 
       # HA-Grundgerüst / Card
       card-background-color: "#212730"
-      ha-card-background: "rgba(22, 28, 37, 0.5)"
+      ha-card-background: "var(--card-background-color)"
       ha-card-background-color: "#161C25"
       wa-color-surface-raised: "#10151C"
       ha-card-border-color: "rgba(225, 225, 225, 0.15)"
@@ -1426,7 +1439,7 @@ Awesome-Leather-UIX:
       table-row-background-color: "#161C25"
       table-row-alternative-background-color: "#212730"
       ha-card-header-color: "var(--primary-text-color)"
-      ha-card-header-font-family: "inherit"
+      ha-card-header-font-family: "var(--custom-font-family-heading)"
       ha-card-header-font-size: "var(--ha-font-size-2xl)"
 
       # HA-Grundgerüst / Hintergründe
@@ -1873,12 +1886,14 @@ Awesome-Leather-UIX:
       ha-animation-duration-slow: "250ms"
 
       # HA-Grundgerüst / Schrift & Typografie
-      primary-font-family: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      ha-font-family-body: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      ha-font-family-heading: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      ha-font-family-longform: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      ha-font-family-code: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
-      mdc-typography-font-family: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
+      custom-font-family-primary: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif" # ATC_FONT_FAMILY_PRIMARY_LEATHER
+      custom-font-family-heading: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif" # ATC_FONT_FAMILY_HEADING_LEATHER
+      primary-font-family: "var(--custom-font-family-primary)"
+      ha-font-family-body: "var(--custom-font-family-primary)"
+      ha-font-family-heading: "var(--custom-font-family-heading)"
+      ha-font-family-longform: "var(--custom-font-family-primary)"
+      ha-font-family-code: "var(--custom-font-family-primary)"
+      mdc-typography-font-family: "var(--custom-font-family-primary)"
       mdc-typography-subtitle1-font-size: "var(--ha-font-size-m)"
       ha-font-size-scale: "1"
       ha-font-size-xs: "11px" # ATC_FONT_SIZE_XS
@@ -2107,7 +2122,7 @@ Awesome-Leather-UIX:
       tile-icon-opacity: "0.0"
       ha-transition-property: "transform, opacity"
       default-card-border-radius: "10px" # ATC_CARD_BORDER_RADIUS_LEATHER
-      default-card-sub-border-radius: "calc(var(--default-card-border-radius) - 4px)"
+      default-card-sub-border-radius: "calc(var(--default-card-border-radius) - 2px)"
       control-select-menu-border-radius: "var(--default-card-sub-border-radius)"
       mush-control-border-radius: "var(--default-card-sub-border-radius)"
       mush-slider-border-radius: "var(--default-card-sub-border-radius)"
@@ -2121,8 +2136,10 @@ Awesome-Leather-UIX:
       control-set-background: "On" # ATC_CONTROL_SET_BACKGROUND_LEATHER
       sidebar-item-fontsize: "18px" # ATC_SIDEBAR_ITEM_FONTSIZE_LEATHER
       sidebar-item-selected-fontsize: "20px" # ATC_SIDEBAR_ITEM_SELECTED_FONTSIZE_LEATHER
+      custom-font-family-sidebar: "var(--custom-font-family-primary)" # ATC_SIDEBAR_FONT_FAMILY_LEATHER
       toolbar-item-fontsize: "18px" # ATC_TOOLBAR_ITEM_FONTSIZE_LEATHER
       toolbar-item-selected-fontsize: "18px" # ATC_TOOLBAR_ITEM_SELECTED_FONTSIZE_LEATHER
+      custom-font-family-header: "var(--custom-font-family-primary)" # ATC_TOOLBAR_FONT_FAMILY_LEATHER
       sidebar-item-text-color: "#EEEEEE" # ATC_SIDEBAR_ITEM_TEXT_COLOR_DARK_LEATHER
       sidebar-item-selected-text-color: "#111111" # ATC_SIDEBAR_ITEM_SELECTED_TEXT_COLOR_DARK_LEATHER
       sidebar-wallpaper: "linear-gradient(90deg, rgba(22, 25, 28, 0.2), rgba(22, 25, 28, 0.2))/* ATC_SIDEBAR_BACKGROUND_COLOR_DARK_LEATHER */, url('/local/wallpaper/leather2_dark.jpg') /* ATC_SIDEBAR_BACKGROUND_DARK_LEATHER */ center / cover no-repeat"
