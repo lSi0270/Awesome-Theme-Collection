@@ -1,0 +1,148 @@
+<p align="center">
+  <b>English</b> · <a href="https://github.com/lSi0270/Awesome-Theme-Collection/blob/main/Changelog.md"><b>Deutsch</b></a>
+</p>
+
+# Changes
+
+## v1.5.0
+
+New features and bug fixes:
+
+- **New** as an **additional feature: Manage fonts**, you can now add or remove custom fonts for use in the theme (**Supported font formats: WOFF2, WOFF, TTF, and OTF**).
+The added fonts can then be used in certain areas (default: theme default)
+
+- **New**: The "**Font families**" section is now separated in both theme areas. Here, you can set the **primary text font** (names, labels, status texts, etc.) and the **heading font**.
+You can only select a different font if you have previously added a new font using the additional feature: "Manage fonts."
+
+- **New**: In the **Sidebar** section, you can now also set a **custom font** (independent of the settings under "Font families").
+You can only select a different font if you have first added a new font using the additional feature: "Manage fonts."
+
+- **New**: In the **Header** section, you can now set a **custom font** (independent of the settings under "Font families").
+You can only select a different font if you have first added a new font using the additional feature: "Manage fonts."
+
+- **New** as an **additional feature: Manage backgrounds**, you can add or delete custom backgrounds for use in the theme (**Supported image formats: JPEG, PNG, WebP, GIF, BMP, and AVIF**).
+This eliminates the need to manually copy your own backgrounds. The backgrounds included with the integration cannot be deleted here.
+
+- Bug fix: Some dialogs could unintentionally become transparent.
+
+## v1.4.1
+
+Pure bug fix release:
+
+- The enabled "HA Entity Names" feature could cause significant performance issues, particularly on larger installations, due to unnecessary refreshes.
+Special thanks to “poolebd” for analyzing and reporting this issue on GitHub, as well as for providing a suitable solution!
+
+- Fixed an issue with the display of the bubble-card separator in Firefox browsers
+
+## v1.4.0
+
+Some content changes and additional features:
+
+- The 4 flat themes have been removed, as the card design can now be set via the integration settings (including the FLAT design).
+
+- The selection options in the theme sections have also been removed, as the selection for all remaining themes is now made in the main menu
+
+- **New** In the "Cards" section under Awesome Metal Themes and Awesome Leather Themes, you can now choose the card design. In addition to the two designs that were already available (Standard and Flat),
+there are now **6 new card designs**: Soft 3D, Standard Inverse, Diagonal, Diagonal Inverse, Radial, Radial Inverse... feel free to try out the new designs.
+
+- **New** as an **additional feature: Design Mode Control**, it is now possible to use automation to switch between light and dark mode for a theme (which isn’t possible with the theme’s built-in features) or, optionally, to set a different theme via automation (e.g., switching to light mode at sunrise and back to dark mode at sunset).
+An action is provided for this: Select the action “Awesome Theme Collection: Set Design Mode and Theme” and configure it accordingly. The feature can also be disabled in the integration settings. This feature is enabled by default
+
+- **New** as an **additional feature: HA Entity Names**, it is now possible to optionally revert Home Assistant’s naming conventions to the behavior prior to HA 2026.11.0. This feature can also be disabled in the integration settings. This feature is enabled by default
+
+- "Icons with a glow" now works as intended with Bubble Cards and Mushroom Cards
+
+## v1.3.0
+
+Further new customisation options have been added:
+
+- In the ‘Sections’ section, you can set an image or color background (linear gradient) for the sections. Separately for dark and light mode.
+The ‘Background always active’ toggle ensures that a background is always applied behind each section, even if no background is selected in the section’s settings.
+
+- In the new ‘Cards’ section, you can now set the global card radius (for all HA cards, bubble cards, mushroom cards and other custom cards). There is also a new toggle, ‘Controls with card background’, which, as the name suggests, places the card background behind the controls as well (e.g. cover controls, bubble sub-buttons, mushroom control buttons).
+
+- The following settings can be configured in the new ‘Sidebar’ section.
+1. Set your own title in the header (instead of ‘Home Assistant’).
+2. Set the font size for the entries (separately for unselected and selected items).
+3. The text color for the entries (separately for unselected and selected items) for both dark and light modes.
+4. An image or color background (linear gradient) for the sidebar for both dark and light modes.
+
+- The following settings can be configured in the new ‘Header’ section (Header Toolbar).
+1. The font size for the items (separately for unselected and selected items).
+2. The text color for the items (separately for unselected and selected items), for both dark and light modes.
+3. An image and color background (linear gradient) for the header, separately for dark and light modes.
+
+- the selected sidebar backgrounds are automatically used on the notifications page as well
+
+- In the ‘Icons’ section, there is a new toggle ‘Icons with glow’, which causes icons with the ‘On’ status to display a glow in their status color, e.g. switched-on lamps, sockets, switches, etc.
+
+## v1.2.0
+
+The range of personalisation options has been significantly expanded once again:
+
+- the default font sizes can be changed (font-size-xs, font-size-s, font-size-m, font-size-l, font-size-xl, font-size-2xl, font-size-3xl, font-size-4xl, font-size-5xl),
+  and the font size will be adjusted wherever these defaults are used. If the font size selected is too large for the intended purpose, this may lead to display issues.
+
+- The standard font colors can be changed (primary-text-color, secondary-text-color, disabled-text-color, heading-text-color)
+  These default colors are used, for example, for labels (primary text color) or status messages (secondary text color). The heading color is used, for example, for section headings.
+
+- The icon size and icon color (if disabled) can be adjusted for dark and light modes.
+  The icon size is used wherever the standard icon (ha-icon) is displayed, e.g. on tile cards, in the sidebar, header bar and forms. The adjustable range is between 16 and 36px (default: 24px).
+
+- Mushroom cards and bubble cards now also adopt the font sizes and font style of the standard HA cards.
+
+- For the sidebar, the font size for the labels has now been changed from `font-size-m` to `font-size-l` (for better readability), and the font size for the message count (badge) has also been increased.
+
+- The primary and accent colors can be customised (for dark and light mode respectively)
+
+- The card radius can be set between 0 and 28px (default: 10px). This applies to all ha cards, bubble cards, mushroom cards and other custom cards whose design can be customised.
+  At the same time, the controls (sub-buttons, etc.) automatically adjust to the selected radius.
+
+- When the integration is uninstalled, all files are now actually removed
+
+- The Awesome Theme Collection can now also be found in the HACS-/Marketplace catalogue
+
+## v1.1.0
+
+- Different image backgrounds (including your own) are now available (configurable via the integration settings), separately for the metal and leather themes,
+  separately for the dashboard and pop-ups (HA dialogues, bubble card pop-ups), for both ‘Light’ and ‘Dark’ modes. 
+  (copy your own images to /config/www/wallpaper/) I’ve already added a few extra backgrounds to the selection (labelled _dark and _light as appropriate).
+
+- Multi-level color gradients are also available as backgrounds, separately for the dashboard and pop-ups (HA dialogs, bubble card pop-ups), for both ‘Light’ and ‘Dark’ modes. 
+  The image background can also be retained if an alpha value of less than 1 is set in the color gradient or if an optional transparent background has been selected.
+
+- In addition, an entire set of themes can be deactivated (Metal and Leather themes); however, these are only removed from the public area and can be reactivated at any time
+
+- Another new feature is an additional section where the spacing between sections and the border color for sections can be set separately in both theme areas
+
+- Even more system dialog boxes now feature theme styling
+
+## v1.0.5
+
+- adds a subtle border to sections when a background is set
+
+- state-active-color (light) corrected
+
+## v1.0.4
+
+- no more error messages in the log after a restart
+
+- "reload designs" is now carried out automatically after installation/uninstallation
+
+## v1.0.3
+
+- new metal background
+
+- screenshots updated
+
+## v1.0.2
+
+- more colors fixes, transparency values partially adjusted, more dialog boxes with a dashboard background
+
+## v1.0.1
+
+- some color fixes for HA-Cards, Bubble-Cards, Mushroom-Cards
+
+## v1.0.0
+
+- first release (8 UIX-Themes with Light & Dark Section)

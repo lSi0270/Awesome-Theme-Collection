@@ -129,7 +129,7 @@ oder
 
 1. **Awesome Theme Collection** im Marketplace suchen.
 2. Integration herunterladen und installieren ("Designs neu laden" wird nach der Installation automatisch ausgeführt).
-3. In den Integrations-Einstellungen können diverse [Einstellungen](einstellungen) gemacht werden.
+3. In den Integrations-Einstellungen können diverse [Einstellungen](#einstellungen) gemacht werden.
 4. Zu **Profil** (Benutzer) und unter "Design" das gewünschte Design auswählen und den gewünschten "Design-Modus" 
 
 Die Integration legt automatisch die erforderlichen Verzeichnisse an für die Themes (`/config/themes/`) und für die Hintergründe (`/config/www/wallpaper/`).
@@ -170,8 +170,8 @@ Hier werden alle Einstellungen die die Metall-Themes betreffen gemacht und sind 
 
 - Hier können die **Bild- und Farb-Hintergründe für Dashboard- und Popup-Hintergrund (Dialoge, Bubble-Card Popups)** eingestellt werden (oder auch eine Kombination von Beiden).
 
-- Es stehen alle Bilder die in `/config/www/wallpaper/` hinterlegt sind zur Verfügung. Das heisst man kann auch eigene Bilder in das Verzeichnis kopieren, die dann in der jeweiligen Auswahl vorhanden sind.
-Ich habe bereits ein paar **zusätzliche Hintergründe zur Auswahl** hinzugefügt (Passend mit _dark und _light gekennzeichnet).
+- Es stehen alle Bilder die in `/config/www/wallpaper/` hinterlegt sind zur Verfügung. Neue eigene Hintergründe können über die **Zusatzfunktion: Hintergründe verwalten** hinzugefügt oder gelöscht werden.
+Es sind bereits ein paar **Hintergründe zur Auswahl** mit dabei (Passend mit _dark und _light gekennzeichnet). Ein manuelles kopieren/löschen ist nicht mehr notwendig.
 
 - Unterteilt ist der Bereich in **"Dashboard" und "Popups"** mit je einer Bild- und Farbauswahl für **"Dunkel" und "Hell"-Modus**.
 
@@ -234,6 +234,8 @@ Für die Seitenleiste (Sidebar) sind folgende Einstellmöglichkeiten vorhanden.
 
 - **Schriftgröße für Einträge** die nicht ausgewählt sind (Standard: 18px) und Schriftgröße für den ausgewählten Eintrag (Standard: 20px). Einstellbar von 14px - 24px.
 
+- **Schriftart** für die Einträge der Seitenleiste kann hier eingestellt werden (Standard: Theme-Standard). Die Schriftart kann nur geändert werden, wenn zuvor über die **Zusatzfunktion "Schriftarten verwalten"** eine neue Schriftart hinzugefügt wurde.
+
 - **Schriftfarbe für Einträge** die nicht ausgewählt sind im den Dunkel-Modus und Schriftfarbe für den ausgewählten Eintrag im Dunkel-Modus.
 
 - Schriftfarbe für Einträge die nicht ausgewählt sind im den Hell-Modus und Schriftfarbe für den ausgewählten Eintrag im Hell-Modus.
@@ -251,6 +253,8 @@ Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Vorein
 Für die Kopfleiste (Header-Toolbar) sind folgende Einstellmöglichkeiten vorhanden.
 
 - **Schriftgröße für Einträge** die nicht ausgewählt sind (Standard: 18px) und Schriftgröße für den ausgewählten Eintrag (Standard: 20px). Einstellbar von 14px - 24px.
+
+- **Schriftart** für die Einträge der Kopfleiste kann hier eingestellt werden (Standard: Theme-Standard). Die Schriftart kann nur geändert werden, wenn zuvor über die **Zusatzfunktion "Schriftarten verwalten"** eine neue Schriftart hinzugefügt wurde.
 
 - **Schriftfarbe für Einträge** die nicht ausgewählt sind im den Dunkel-Modus und Schriftfarbe für den ausgewählten Eintrag im Dunkel-Modus.
 
@@ -272,6 +276,12 @@ Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Vorein
 
 - Die **Icon-Farbe** gilt nur im aus-/deaktiertem Zustand und kann für den Dunkel- und Hell-Modus getrennt eingestellt werden.
 
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+
+### Schrift - Arten
+
+Hier kann die **Schriftart** für den **Primärtext** (Namen, Beschriftungen, Statustexte usw.) und die **Überschriften** eingestellt werden (Standard: Theme-Standard). Die Schriftart kann nur geändert werden, wenn zuvor über die **Zusatzfunktion "Schriftarten verwalten"** eine neue Schriftart hinzugefügt wurde.
+ 
 Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
 
 ### Schrift - Größen
@@ -334,6 +344,27 @@ Folgende Zusatzfunktionen sind ab v1.4.0 mit im Paket enthalten.
 
 - Voreingestellt ist diese Funktion aktiviert und nach dem alten Names-Schema vor HA 2026.11.0
 
+### Schriftarten verwalten
+
+Hier können neue **Schriftarten zur Nutzung im Theme** hinzugefügt oder auch wieder gelöscht werden. In dem Dialog befindet sich ganz oben ein Auswahlfeld mit bereits hinzugefügten Schriftarten (Wenn noch keine Schriftart hinzugefügt wurde ist das Feld ausgeblendet).
+
+Zum hinzufügen einer neuen Schriftart "Aktion" auf "Hinzufügen" lassen und "OK" drücken. Dann öffnet sich ein Auswahldialog in dem die gewünschte Schriftart per Drag & Drop oder per Datei-Dialog ausgewählt werden kann (**Unterstützte Schriftformate: WOFF2, WOFF, TTF und OTF**).
+
+Mit bestätigen von "OK" wird die Schriftart hinzugefügt und der Auswahldialog öffnet sich erneut (es kann leider immer nur eine Schriftart auf einmal hinzugefügt werden). Wenn keine weitere Schriftart hinzugefügt werden soll, den Dialog über das "Schliessen" Symbol beenden.
+
+Wenn eine Schriftart gelöscht werden soll im Auswahlfeld die Schriftart auswählen und Aktion auf "Löschen" umstellen und mit "OK" bestätigen. Es kommt dann noch ein Bestätigungsdialog ob man wirklich die Schriftart löschen will. "OK" oder "Abbrechen" ist möglich.
+
+### Hintergründe verwalten
+
+Hier können neue **Hintergründe zur Nutzung im Theme** hinzugefügt oder auch wieder gelöscht werden. In dem Dialog befindet sich ganz oben ein Auswahlfeld mit bereits hinzugefügten Hintergründen (Wenn noch kein Hintergrund hinzugefügt wurde ist das Feld ausgeblendet). Bereits manuell hinzugefügte Hintergründe werden hier auch in der Auswahl angezeigt.
+
+Zum hinzufügen eines neuen Hintergrundes "Aktion" auf "Hinzufügen" lassen und "OK" drücken. Dann öffnet sich ein Auswahldialog in dem der gewünschte Hintergrund per Drag & Drop oder per Datei-Dialog ausgewählt werden kann (**Unterstützte Bildformate: JPEG, PNG, WebP, GIF, BMP und AVIF**).
+
+Mit bestätigen von "OK" wird der Hintergrund hinzugefügt und der Auswahldialog öffnet sich erneut (es kann leider immer nur ein Hintergrund auf einmal hinzugefügt werden). Wenn kein weiterer Hintergrund hinzugefügt werden soll, den Dialog über das "Schliessen" Symbol beenden.
+
+Wenn ein Hintergrund gelöscht werden soll im Auswahlfeld den Hintergrund auswählen und Aktion auf "Löschen" umstellen und mit "OK" bestätigen. Es kommt dann noch ein Bestätigungsdialog ob man wirklich den Hintergrund löschen will. "OK" oder "Abbrechen" ist möglich.
+
+Die Hintergründe die mit der Integration ausgeliefert werden können hier nicht gelöscht werden.
 
 [🏠 Anfang](#awesome-theme-kollektion)
 
@@ -346,17 +377,38 @@ Folgende Zusatzfunktionen sind ab v1.4.0 mit im Paket enthalten.
 
 ## Änderungen
 
-v1.4.1
+### v1.5.0
+
+Neue Funktionen und Bugfixes:
+
+- **neu** als **Zusatzfunktion: Schriftarten verwalten** ist es möglich eigene Schriftarten für die Nutzung im Theme hinzuzufügen oder auch wieder zu löschen (**Unterstützte Schriftformate: WOFF2, WOFF, TTF und OTF**).
+  Die hinzugefügten Schriftarten können dann in einigen Bereiche genutzt werden (Standard: Theme-Standard)
+
+- **neu** ist der Bereich "**Schrift - Arten**" in beiden Theme-Bereichen getrennt. Hier kann die **Primärtext-Schriftart** (Namen, Beschriftungen, Statustexte usw.) und die **Überschriften-Schriftart** eingestellt werden.
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+
+- **neu** im Bereich **Seitenleiste** kann jetzt auch eine **eigene Schriftart** eingestellt werden (unabhängig von den Einstellungen unter "Schrift - Arten").
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+  
+- **neu** im Bereich **Kopfleiste** kann jetzt auch eine **eigene Schriftart** eingestellt werden (unabhängig von den Einstellungen unter "Schrift - Arten").
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+
+- **neu** als **Zusatzfunktion: Hintergründe verwalten** ist es möglich eigene Hintergründe für die Nutzung im Theme hinzuzufügen oder auch wieder zu löschen (**Unterstützte Bildformate: JPEG, PNG, WebP, GIF, BMP und AVIF**).
+  Ein manuelles kopieren von eigenen Hintergründen ist damit nicht mehr nötig. Die Hintergründe die mit der Integration ausgeliefert werden können hier nicht gelöscht werden.
+
+- Bugfix: manche Dialoge konnten unbeabsichtigt transparent werden.
+
+### v1.4.1
 
 Reines Bugfix-Release:
 
-- Die aktivierte Zusatzfunktion „HA-Entitäten-Namen“ konnte durch unnötige Aktualisierungen von Entitätsobjekten erhebliche Performanceprobleme verursachen, insbesondere bei größeren Installationen. Dieses Verhalten wurde optimiert.
+- die aktivierte Zusatzfunktion "HA-Entitäten-Namen" konnte erhebliche Performanceprobleme verursachen, insbesondere auf größeren Installationen durch unnötige Aktualisierungen.
+  Ein besonderer Dank geht an "poolebd" für die Analyse und Melden dieses Problems auf Github und auch einer passenden Lösung dazu !
+  
+- Fehler bei der Darstellung des bubble-card-seperators auf Firefox Browsern behoben
+ 
 
-  Ein besonderer Dank geht an [poolebd](https://github.com/poolebd) für die Analyse und Meldung dieses Problems auf GitHub ([Issue #1](https://github.com/lSi0270/Awesome-Theme-Collection/issues/1)) sowie für die Bereitstellung einer passenden Lösung!
-
-- Darstellungsfehler beim Bubble-Card-Separator in Firefox behoben.
-
-v1.4.0
+### v1.4.0
 
 Einige inhaltliche Veränderungen und zusätzliche Möglichkeiten:
 
@@ -374,7 +426,7 @@ Einige inhaltliche Veränderungen und zusätzliche Möglichkeiten:
   
 - "Icons mit Leuchtschein" funktioniert jetzt auch mit Bubble-Cards und Mushroom-Cards wie es soll 
 
-v1.3.0
+### v1.3.0
 
 Weitere neue persönliche Einstellmöglichkeiten sind dazu gekommen:
 
@@ -398,7 +450,7 @@ Weitere neue persönliche Einstellmöglichkeiten sind dazu gekommen:
 
 - Im Bereich Icons gibt es einen neuen Schalter "Icons mit Leuchtschein" der bewirkt das Icons mit Status "An" einen Leuchtschein in Zustandsfarbe bekommen z.B. eingeschaltete Lampen, Steckdosen, Schalter usw.
 
-v1.2.0
+### v1.2.0
 
 Die persönlichen Einstellmöglichkeiten wurden nochmal deutlich erweitert:
 
@@ -424,7 +476,8 @@ Die persönlichen Einstellmöglichkeiten wurden nochmal deutlich erweitert:
 
 - Die Awesome-Theme-Collection ist jetzt auch im HACS-/Marketplace-Katalog zu finden
  
-v1.1.0
+### v1.1.0
+
 - es sind jetzt andere (auch eigene) Bildhintergründe möglich (einstellbar über die Integrations-Einstellungen) getrennt für die Metall- und Leder-Themes,
   getrennt für Dashboard und Popups (HA-Dialoge, Bubble-Card-Popups) jeweils für "Hell" und "Dunkel"-Modus. 
   (eigene Bilder nach /config/www/wallpaper/ kopieren) Ich habe bereits ein paar zusätzliche Hintergründe zur Auswahl hinzugefügt (Passend mit _dark und _light gekennzeichnet).
@@ -438,30 +491,36 @@ v1.1.0
 
 - es sind noch mehr System-Dialoge mit dem Theme-Styling versehen
 
-v1.0.5
+### v1.0.5
+
 - setzt einen dezenten Rand für Abschnitte wenn Hintergrund gesetzt
 
 - state-active-color (light) korrigiert
 
-v1.0.4
+### v1.0.4
+
 - Auswahlmöglichkeit der Themes in den Integrations-Einstellungen
 
 - keine Fehlermeldungen mehr im Log nach Neustart
 
 - "Designs neu laden" wird jetzt automatisch ausgeführt nach Installation/Deinstallation
 
-v1.0.3
+### v1.0.3
+
 - Neuer Metallhintergrund
 
 - Screenshots aktualisiert
 
-v1.0.2
+### v1.0.2
+
 - mehr Farben korrigiert, Transparenzwerte teilweise angepasst, mehr Dialoge mit Dashboard-Hintergrund
 
-v1.0.1
+### v1.0.1
+
 - Einige Farben korrigiert für HA-Karten, Bubble-Karten, Mushroom-Karten
 
-v1.0.0
+### v1.0.0
+
 - Erstes Release (8 UIX-Themes mit Light & Dark Sektion)
 
 
@@ -592,7 +651,7 @@ or
 
 1. Search for **Awesome Theme Collection** in the Marketplace.
 2. Download and install the integration (‘Reload themes’ will run automatically after installation).
-3. Various [settings](settings) can be configured in the integration settings.
+3. Various [settings](#settings) can be configured in the integration settings.
 4. Go to **Profile** (User) and, under “Design”, select the desired design and the desired “Design mode”
 
 The integration automatically creates the necessary directories for the themes (`/config/themes/`) and for the wallpapers (`/config/www/wallpaper/`).
@@ -631,8 +690,8 @@ All settings relating to the metal themes are configured here and are independen
 
 - Here you can set the **image and color backgrounds for the dashboard and pop-up backgrounds (dialogs, bubble card pop-ups)** (or a combination of both).
 
-- All images stored in `/config/www/wallpaper/` are available. This means you can also copy your own images into this directory, which will then appear in the relevant selection.
-I’ve already added a **few extra backgrounds to the selection** (labelled _dark and _light as appropriate).
+- All images stored in `/config/www/wallpaper/` are available. You can add or delete your own backgrounds using the **Additional Feature: Manage backgrounds**.
+A few backgrounds to choose from are already included (labeled _dark and _light as appropriate). Manual copying or deleting is no longer necessary.
 
 - The section is divided into **“Dashboard” and “Pop-ups”**, each with an image and color selection for **“Dark” and “Light”-Mode**.
 
@@ -695,6 +754,8 @@ The following settings are available for the sidebar.
 
 - **Item font size** for not selected items (default: 18px) and Selected item font size (default: 20px). Adjustable from 14px to 24px.
 
+- **Font-family** for the sidebar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" add-on**.
+
 - **Item text color** for not selected items in dark mode and Selected item text color for the selected item in dark mode.
 
 - Item text color for not selected items in light mode and Selected item text color for the selected item in light mode.
@@ -712,6 +773,8 @@ If **"Reset to default"** is enabled, **clicking "OK" will restore the default s
 The following settings are available for the header toolbar.
 
 - **Item font size** for not selected items (default: 18px) and Selected item font size (default: 20px). Adjustable from 14px to 24px.
+
+- **Font-family** for the header toolbar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" add-on**.
 
 - **Item text color** for not selected items in dark mode and Selected item text color for the selected item in dark mode.
 
@@ -734,6 +797,12 @@ If **"Reset to default"** is enabled, **clicking "OK" will restore the default s
 - The icon color only applies when the feature is disabled and can be set separately for dark and light modes.
 
 If **"Reset to default"** is enabled, **clicking "OK" will restore the default settings in this section.**
+
+### Font families
+
+Here you can set the **font** for the **primary text** (names, labels, status texts, etc.) and the **headings** (default: theme default). The font can only be changed if a new font has been added using the **"Manage fonts"** feature.
+
+If **"Reset to Default"** is enabled, **clicking "OK" will restore the default settings in this section.**
 
 ### Font sizes
 
@@ -796,6 +865,28 @@ The following additional features are included in the package starting with v1.4
 
 - This feature is enabled by default
 
+### Manage fonts
+
+Here, you can add new **fonts for use in the theme** or remove them. At the very top of the dialog box is a drop-down list of fonts that have already been added (If no font has been added yet, the field is hidden).
+
+To add a new font, set "Action" to "Add" and click "OK." A selection dialog will then open where you can select the desired font via drag-and-drop or through a file dialog (**Supported font formats: WOFF2, WOFF, TTF, and OTF**).
+
+Clicking “OK” adds the font, and the selection dialog reopens (unfortunately, only one font can be added at a time). If you do not want to add any more fonts, close the dialog by clicking the “Close” icon.
+
+To delete a font, select the font in the selection field, change the action to “Delete,” and confirm by clicking “OK.” A confirmation dialog will then appear asking if you really want to delete the font. You can click “OK” or “Cancel.”
+
+### Manage backgrounds
+
+Here, you can add new **backgrounds for use in the theme** or delete them. At the very top of the dialog box is a selection field containing backgrounds that have already been added (If no background has been added yet, the field is hidden). Backgrounds that have already been added manually are also displayed in this selection.
+
+To add a new background, set "Action" to "Add" and click "OK." A selection dialog will then open where you can select the desired background via drag-and-drop or through a file dialog (**Supported image formats: JPEG, PNG, WebP, GIF, BMP, and AVIF**).
+
+Clicking “OK” adds the background, and the selection dialog reopens (unfortunately, only one background can be added at a time). If you do not want to add any more backgrounds, close the dialog by clicking the “Close” icon.
+
+To delete a background, select it in the selection field, change the action to “Delete,” and confirm by clicking “OK.” A confirmation dialog will then appear asking if you really want to delete the background. You can click “OK” or “Cancel.”
+
+The backgrounds included with the integration cannot be deleted here.
+
 [🏠 Home](#awesome-theme-collection)
 
 
@@ -807,17 +898,37 @@ The following additional features are included in the package starting with v1.4
 
 ## Changes
 
-v1.4.1
+### v1.5.0
 
-Bugfix release:
+New features and bug fixes:
 
-- When enabled, the optional "HA Entity Names" feature could cause significant performance issues due to unnecessary entity object updates, particularly in larger Home Assistant installations. This behavior has been optimized.
+- **New** as an **additional feature: Manage fonts**, you can now add or remove custom fonts for use in the theme (**Supported font formats: WOFF2, WOFF, TTF, and OTF**).
+The added fonts can then be used in certain areas (default: theme default)
 
-  Special thanks to [poolebd](https://github.com/poolebd) for analyzing and reporting this issue on GitHub ([Issue #1](https://github.com/lSi0270/Awesome-Theme-Collection/issues/1)), as well as for providing a suitable solution!
+- **New**: The "**Font families**" section is now separated in both theme areas. Here, you can set the **primary text font** (names, labels, status texts, etc.) and the **heading font**.
+You can only select a different font if you have previously added a new font using the additional feature: "Manage fonts."
 
-- Fixed a rendering issue with the Bubble Card separator in Firefox.
+- **New**: In the **Sidebar** section, you can now also set a **custom font** (independent of the settings under "Font families").
+You can only select a different font if you have first added a new font using the additional feature: "Manage fonts."
 
-v1.4.0
+- **New**: In the **Header** section, you can now set a **custom font** (independent of the settings under "Font families").
+You can only select a different font if you have first added a new font using the additional feature: "Manage fonts."
+
+- **New** as an **additional feature: Manage backgrounds**, you can add or delete custom backgrounds for use in the theme (**Supported image formats: JPEG, PNG, WebP, GIF, BMP, and AVIF**).
+This eliminates the need to manually copy your own backgrounds. The backgrounds included with the integration cannot be deleted here.
+
+- Bug fix: Some dialogs could unintentionally become transparent.
+
+### v1.4.1
+
+Pure bug fix release:
+
+- The enabled "HA Entity Names" feature could cause significant performance issues, particularly on larger installations, due to unnecessary refreshes.
+Special thanks to “poolebd” for analyzing and reporting this issue on GitHub, as well as for providing a suitable solution!
+
+- Fixed an issue with the display of the bubble-card separator in Firefox browsers
+
+### v1.4.0
 
 Some content changes and additional features:
 
@@ -829,15 +940,13 @@ Some content changes and additional features:
 there are now **6 new card designs**: Soft 3D, Standard Inverse, Diagonal, Diagonal Inverse, Radial, Radial Inverse... feel free to try out the new designs.
 
 - **New** as an **additional feature: Design Mode Control**, it is now possible to use automation to switch between light and dark mode for a theme (which isn’t possible with the theme’s built-in features) or, optionally, to set a different theme via automation (e.g., switching to light mode at sunrise and back to dark mode at sunset).
-An action is provided for this: Select the action “Awesome Theme Collection: Set Design Mode and Theme” and configure it accordingly. The feature can also be disabled in the integration settings.
- This feature is enabled by default
+An action is provided for this: Select the action “Awesome Theme Collection: Set Design Mode and Theme” and configure it accordingly. The feature can also be disabled in the integration settings. This feature is enabled by default
 
-- **New** as an **additional feature: HA Entity Names**, it is now possible to optionally revert Home Assistant’s naming conventions to the behavior prior to HA 2026.11.0. This feature can also be disabled in the integration settings.
- This feature is enabled by default
+- **New** as an **additional feature: HA Entity Names**, it is now possible to optionally revert Home Assistant’s naming conventions to the behavior prior to HA 2026.11.0. This feature can also be disabled in the integration settings. This feature is enabled by default
 
 - "Icons with a glow" now works as intended with Bubble Cards and Mushroom Cards
 
-v1.3.0
+### v1.3.0
 
 Further new customisation options have been added:
 
@@ -861,7 +970,8 @@ The ‘Background always active’ toggle ensures that a background is always ap
 
 - In the ‘Icons’ section, there is a new toggle ‘Icons with glow’, which causes icons with the ‘On’ status to display a glow in their status color, e.g. switched-on lamps, sockets, switches, etc.
 
-v1.2.0
+### v1.2.0
+
 The range of personalisation options has been significantly expanded once again:
 
 - the default font sizes can be changed (font-size-xs, font-size-s, font-size-m, font-size-l, font-size-xl, font-size-2xl, font-size-3xl, font-size-4xl, font-size-5xl),
@@ -886,7 +996,8 @@ The range of personalisation options has been significantly expanded once again:
 
 - The Awesome Theme Collection can now also be found in the HACS-/Marketplace catalogue
 
-v1.1.0
+### v1.1.0
+
 - Different image backgrounds (including your own) are now available (configurable via the integration settings), separately for the metal and leather themes,
   separately for the dashboard and pop-ups (HA dialogues, bubble card pop-ups), for both ‘Light’ and ‘Dark’ modes. 
   (copy your own images to /config/www/wallpaper/) I’ve already added a few extra backgrounds to the selection (labelled _dark and _light as appropriate).
@@ -900,29 +1011,34 @@ v1.1.0
 
 - Even more system dialog boxes now feature theme styling
 
-v1.0.5
+### v1.0.5
+
 - adds a subtle border to sections when a background is set
 
 - state-active-color (light) corrected
 
-v1.0.4
+### v1.0.4
+
 - no more error messages in the log after a restart
 
 - "reload designs" is now carried out automatically after installation/uninstallation
 
-v1.0.3
+### v1.0.3
+
 - new metal background
 
 - screenshots updated
 
-v1.0.2
+### v1.0.2
+
 - more colors fixes, transparency values partially adjusted, more dialog boxes with a dashboard background
 
-v1.0.1
+### v1.0.1
+
 - some color fixes for HA-Cards, Bubble-Cards, Mushroom-Cards
 
-v1.0.0
-- first release (8 UIX-Themes with Light & Dark Section)
+### v1.0.0
 
+- first release (8 UIX-Themes with Light & Dark Section)
 
 [🏠 Home](#awesome-theme-collection)
