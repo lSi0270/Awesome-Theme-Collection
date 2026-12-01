@@ -87,11 +87,12 @@
           },
           "sidebar": {
             "name": "Seitenleiste",
-            "description": "Konfiguriere den Titel, die Schriftgrößen, Textfarben und Hintergründe der Seitenleiste.",
+            "description": "Konfiguriere den Titel, Schriftgrößen, Schriftart, Textfarben und den Hintergrund der Seitenleiste.",
             "data": {
               "sidebar_title_metal": "Titel (Standard: Home Assistant)",
               "sidebar_item_fontsize_metal": "Schriftgröße für Einträge (Standard: 18px)",
               "sidebar_item_selected_fontsize_metal": "Schriftgröße für ausgewählten Eintrag (Standard: 20px)",
+              "sidebar_font_family_metal": "Schriftart",
               "sidebar_item_text_color_dark_metal": "Textfarbe für Einträge - Dunkel-Modus (Standard: #EEEEEE)",
               "sidebar_item_selected_text_color_dark_metal": "Textfarbe für ausgewählten Eintrag - Dunkel-Modus (Standard: #111111)",
               "sidebar_item_text_color_light_metal": "Textfarbe für Einträge - Hell-Modus (Standard: #202020)",
@@ -110,10 +111,11 @@
           },
           "toolbar": {
             "name": "Kopfleiste",
-            "description": "Konfiguriere die Schriftgrößen, Textfarben und Hintergründe der Kopfleiste.",
+            "description": "Konfiguriere die Schriftgrößen, Schriftart, Textfarben und den Hintergrund der Kopfleiste.",
             "data": {
               "toolbar_item_fontsize_metal": "Schriftgröße für Einträge (Standard: 18px)",
               "toolbar_item_selected_fontsize_metal": "Schriftgröße für ausgewählten Eintrag (Standard: 18px)",
+              "toolbar_font_family_metal": "Schriftart",
               "toolbar_item_text_color_dark_metal": "Textfarbe für Einträge - Dunkel-Modus (Standard: #CCCCCC)",
               "toolbar_item_selected_text_color_dark_metal": "Textfarbe für ausgewählten Eintrag - Dunkel-Modus (Standard: #EEEEEE)",
               "toolbar_item_text_color_light_metal": "Textfarbe für Einträge - Hell-Modus (Standard: #404040)",
@@ -144,6 +146,15 @@
               "icon_off_color_dark_metal": "Icon-Farbe wenn aus/deaktiviert (Standard: #929292)",
               "icon_off_color_light_metal": "Icon-Farbe wenn aus/deaktiviert (Standard: #626262)",
               "icons_glow_metal": "Icons mit Status='An' wie Lampen, Schalter, Steckdosen usw."
+            }
+          },
+          "font_families": {
+            "name": "Schrift - Arten",
+            "description": "Wähle die Schriftarten für den Primärtext und die Überschriften aus.",
+            "data": {
+              "font_family_primary_metal": "Primärtext",
+              "font_family_heading_metal": "Überschriften",
+              "reset_font_families": "Auf Standard zurücksetzen"
             }
           },
           "fonts": {
@@ -271,11 +282,12 @@
           },
           "sidebar": {
             "name": "Seitenleiste",
-            "description": "Konfiguriere den Titel, die Schriftgrößen, Textfarben und Hintergründe der Seitenleiste.",
+            "description": "Konfiguriere den Titel, Schriftgrößen, Schriftart, Textfarben und den Hintergrund der Seitenleiste.",
             "data": {
               "sidebar_title_leather": "Titel (Standard: Home Assistant)",
               "sidebar_item_fontsize_leather": "Schriftgröße für Einträge (Standard: 18px)",
               "sidebar_item_selected_fontsize_leather": "Schriftgröße für ausgewählten Eintrag (Standard: 20px)",
+              "sidebar_font_family_leather": "Schriftart",
               "sidebar_item_text_color_dark_leather": "Textfarbe für Einträge - Dunkel-Modus (Standard: #EEEEEE)",
               "sidebar_item_selected_text_color_dark_leather": "Textfarbe für ausgewählten Eintrag - Dunkel-Modus (Standard: #111111)",
               "sidebar_item_text_color_light_leather": "Textfarbe für Einträge - Hell-Modus (Standard: #202020)",
@@ -294,10 +306,11 @@
           },
           "toolbar": {
             "name": "Kopfleiste",
-            "description": "Konfiguriere die Schriftgrößen, Textfarben und Hintergründe der Kopfleiste.",
+            "description": "Konfiguriere die Schriftgrößen, Schriftart, Textfarben und den Hintergrund der Kopfleiste.",
             "data": {
               "toolbar_item_fontsize_leather": "Schriftgröße für Einträge (Standard: 18px)",
               "toolbar_item_selected_fontsize_leather": "Schriftgröße für ausgewählten Eintrag (Standard: 18px)",
+              "toolbar_font_family_leather": "Schriftart",
               "toolbar_item_text_color_dark_leather": "Textfarbe für Einträge - Dunkel-Modus (Standard: #CCCCCC)",
               "toolbar_item_selected_text_color_dark_leather": "Textfarbe für ausgewählten Eintrag - Dunkel-Modus (Standard: #EEEEEE)",
               "toolbar_item_text_color_light_leather": "Textfarbe für Einträge - Hell-Modus (Standard: #404040)",
@@ -328,6 +341,15 @@
               "icon_off_color_dark_leather": "Icon-Farbe wenn aus/deaktiviert (Standard: #929292)",
               "icon_off_color_light_leather": "Icon-Farbe wenn aus/deaktiviert (Standard: #626262)",
               "icons_glow_leather": "Icons mit Status='An' wie Lampen, Schalter, Steckdosen usw."
+            }
+          },
+          "font_families": {
+            "name": "Schrift - Arten",
+            "description": "Wähle die Schriftarten für den Primärtext und die Überschriften aus.",
+            "data": {
+              "font_family_primary_leather": "Primärtext",
+              "font_family_heading_leather": "Überschriften",
+              "reset_font_families": "Auf Standard zurücksetzen"
             }
           },
           "fonts": {
@@ -405,7 +427,9 @@
         "title": "Zusatzfunktionen",
         "menu_options": {
           "design_mode_feature": "Design-Modus-Steuerung",
-          "ha_naming": "HA-Entitäten-Namen"
+          "ha_naming": "HA-Entitäten-Namen",
+          "manage_fonts": "Schriftarten verwalten",
+          "manage_wallpapers": "Hintergründe verwalten"
         }
       },
       "design_mode_feature": {
@@ -422,6 +446,63 @@
           "feature_ha_naming": "HA-Entitäten-Namen aktivieren",
           "ha_naming_mode": "Betriebsart"
         }
+      },
+      "add_font": {
+        "title": "Schriftart hinzufügen",
+        "description": "Schriftdatei auswählen (max. 12 MB).\nUnterstützte Schriftformate: WOFF2, WOFF, TTF und OTF.\nNach dem Speichern das Frontend neu laden.",
+        "data": {
+          "file": "Schriftdatei"
+        }
+      },
+      "replace_font": {
+        "title": "Vorhandenen Schriftschnitt ersetzen?",
+        "data": {
+          "confirm": "Ersetzen"
+        }
+      },
+      "manage_fonts": {
+        "title": "Schriftverwaltung",
+        "data": {
+          "font": "Schrift",
+          "action": "Aktion"
+        }
+      },
+      "delete_font": {
+        "title": "Schrift wirklich löschen?",
+        "description": "Wenn die Schriftart noch verwendet wird, kann sich nach dem Löschen die Darstellung der betroffenen Elemente ändern.",
+        "menu_options": {
+          "confirm_delete": "OK",
+          "cancel_delete": "Abbrechen"
+        }
+      },
+      "add_wallpaper": {
+        "title": "Hintergründe hinzufügen",
+        "description": "Wähle eine Bilddatei. Die Dateiendung wird automatisch erkannt (max. 20 MB).\nUnterstützte Bildformate: JPEG, PNG, WebP, GIF, BMP und AVIF.",
+        "data": {
+          "file": "Bilddatei"
+        }
+      },
+      "replace_wallpaper": {
+        "title": "Hintergrund ersetzen",
+        "description": "{filename} existiert bereits. Möchtest du das Bild ersetzen?",
+        "data": {
+          "confirm": "Bild ersetzen"
+        }
+      },
+      "manage_wallpapers": {
+        "title": "Hintergründe verwalten",
+        "data": {
+          "wallpaper": "Hintergrund",
+          "action": "Aktion"
+        }
+      },
+      "delete_wallpaper": {
+        "title": "Hintergrund löschen?",
+        "description": "{filename} löschen? Dashboards, die dieses Bild verwenden, können ihren Hintergrund verlieren.",
+        "menu_options": {
+          "confirm_delete_wallpaper": "OK",
+          "cancel_delete_wallpaper": "Abbrechen"
+        }
       }
     },
     "error": {
@@ -435,7 +516,17 @@
       "invalid_icon_size": "Die Icon-Größe muss zwischen 16 und 36 Pixel liegen.",
       "invalid_card_radius": "Der Karten-Radius muss zwischen 0 und 28 Pixel liegen.",
       "invalid_sidebar_title": "Der Titel darf höchstens 20 Zeichen enthalten.",
-      "invalid_sidebar_font_size": "Die Schriftgrößen müssen zwischen 14 und 24 Pixel liegen."
+      "invalid_sidebar_font_size": "Die Schriftgrößen müssen zwischen 14 und 24 Pixel liegen.",
+      "invalid_font": "Ungültige Schriftdatei",
+      "too_large": "Datei zu groß",
+      "upload_failed": "Upload fehlgeschlagen",
+      "select_font": "Bitte eine Schrift auswählen.",
+      "invalid_wallpaper": "Ungültige Bilddatei.",
+      "wallpaper_too_large": "Bild zu groß (max. 20 MB / 40 Megapixel).",
+      "invalid_wallpaper_name": "Ungültiger Dateiname.",
+      "reserved_wallpaper": "Dieser Dateiname ist für einen Standardhintergrund reserviert.",
+      "select_wallpaper": "Bitte einen Hintergrund auswählen.",
+      "delete_wallpaper_failed": "Der Hintergrund konnte nicht gelöscht werden."
     }
   },
   "selector": {
@@ -462,6 +553,12 @@
         "diagonal_invers": "Diagonal-Invers",
         "radial": "Radial",
         "radial_invers": "Radial-Invers"
+      }
+    },
+    "font_action": {
+      "options": {
+        "add": "Hinzufügen",
+        "delete": "Löschen"
       }
     }
   }

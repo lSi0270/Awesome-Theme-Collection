@@ -12,5 +12,12 @@
   "integration_type": "service",
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/lSi0270/Awesome-Theme-Collection/issues",
-  "version": "1.4.1"
+  "version": "1.5.0",
+  "dependencies": [
+    "frontend",
+    "file_upload"
+  ],
+  "requirements": [
+    "fonttools[woff]==4.62.1"
+  ]
 }

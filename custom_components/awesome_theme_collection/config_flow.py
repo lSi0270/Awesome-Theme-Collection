@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import math
 import re
@@ -14,6 +15,9 @@ from homeassistant import config_entries
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.data_entry_flow import section
 from homeassistant.helpers import selector
+from homeassistant.helpers.selector import FileSelector, FileSelectorConfig, SelectSelector, SelectSelectorConfig
+from .extensions import font_library as fonts
+from .extensions import wallpaper_library as wallpapers
 
 from . import (
     DEFAULT_OPTIONS,
@@ -285,7 +289,7 @@ SECTION_DEFAULTS: dict[str, dict[str, str]] = {
     },
 }
 
-WALLPAPER_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
+WALLPAPER_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".avif"}
 
 RGBA_PATTERN = re.compile(
     r"rgba\(\s*"
@@ -567,8 +571,146 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
         """Submenu for independent optional functions."""
         return self.async_show_menu(
             step_id="extras",
-            menu_options=["design_mode_feature", "ha_naming"],
+            menu_options=["design_mode_feature", "ha_naming", "manage_fonts", "manage_wallpapers"],
         )
+
+    async def async_step_manage_wallpapers(self, user_input=None, *, delete_failed=False):
+        entries = await self.hass.async_add_executor_job(wallpapers.list_wallpapers, self.hass)
+        errors = {"base": "delete_wallpaper_failed"} if delete_failed else {}
+        if user_input is not None:
+            if user_input['action'] == 'add':
+                return await self.async_step_add_wallpaper()
+            if user_input.get('wallpaper') in entries:
+                self._selected_wallpaper = user_input['wallpaper']
+                return await self.async_step_delete_wallpaper()
+            errors['base'] = 'select_wallpaper'
+        schema = {}
+        if entries:
+            schema[vol.Required('wallpaper', default=entries[0])] = SelectSelector(
+                SelectSelectorConfig(options=entries, mode='dropdown'))
+        schema[vol.Required('action', default='add')] = SelectSelector(
+            SelectSelectorConfig(options=['add', 'delete'] if entries else ['add'],
+                                 translation_key='font_action', mode='list'))
+        return self.async_show_form(step_id='manage_wallpapers', data_schema=vol.Schema(schema), errors=errors)
+
+    async def async_step_delete_wallpaper(self, user_input=None):
+        return self.async_show_menu(
+            step_id='delete_wallpaper',
+            menu_options=['confirm_delete_wallpaper', 'cancel_delete_wallpaper'],
+            description_placeholders={'filename': self._selected_wallpaper},
+        )
+
+    async def async_step_confirm_delete_wallpaper(self, user_input=None):
+        try:
+            async with self.hass.data.setdefault('atc_wallpaper_lock', asyncio.Lock()):
+                await self.hass.async_add_executor_job(
+                    wallpapers.delete_wallpaper, self.hass, self._selected_wallpaper)
+        except (ValueError, OSError):
+            return await self.async_step_manage_wallpapers(delete_failed=True)
+        return await self.async_step_manage_wallpapers()
+
+    async def async_step_cancel_delete_wallpaper(self, user_input=None):
+        return await self.async_step_manage_wallpapers()
+
+    async def async_step_add_wallpaper(self, user_input=None):
+        errors = {}
+        if user_input is not None:
+            try:
+                self._pending_wallpaper = await self.hass.async_add_executor_job(
+                    wallpapers.inspect_upload, self.hass, user_input['file']
+                )
+                async with self.hass.data.setdefault('atc_wallpaper_lock', asyncio.Lock()):
+                    saved = await self.hass.async_add_executor_job(
+                        wallpapers.save_wallpaper, self.hass, *self._pending_wallpaper
+                    )
+                if not saved:
+                    return await self.async_step_replace_wallpaper()
+                self._pending_wallpaper = None
+                return await self.async_step_manage_wallpapers()
+            except ValueError as exc:
+                errors['base'] = str(exc) if str(exc) in ('invalid_wallpaper', 'wallpaper_too_large', 'invalid_wallpaper_name', 'reserved_wallpaper') else 'invalid_wallpaper'
+            except Exception:
+                _LOGGER.exception('Wallpaper upload failed')
+                errors['base'] = 'upload_failed'
+        return self.async_show_form(step_id='add_wallpaper', data_schema=vol.Schema({
+            vol.Required('file'): FileSelector(FileSelectorConfig(accept='image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif')),
+        }), errors=errors)
+
+    async def async_step_replace_wallpaper(self, user_input=None):
+        errors = {}
+        if user_input is not None:
+            try:
+                if user_input['confirm']:
+                    async with self.hass.data.setdefault('atc_wallpaper_lock', asyncio.Lock()):
+                        await self.hass.async_add_executor_job(
+                            wallpapers.save_wallpaper, self.hass, *self._pending_wallpaper, True
+                        )
+                self._pending_wallpaper = None
+                return await self.async_step_manage_wallpapers()
+            except Exception:
+                _LOGGER.exception('Wallpaper replacement failed')
+                errors['base'] = 'upload_failed'
+        return self.async_show_form(step_id='replace_wallpaper', data_schema=vol.Schema({
+            vol.Required('confirm', default=False): selector.BooleanSelector(),
+        }), description_placeholders={'filename': self._pending_wallpaper[0]}, errors=errors)
+
+    async def async_step_add_font(self, user_input=None):
+        errors = {}
+        if user_input is not None:
+            try:
+                self.pending = await self.hass.async_add_executor_job(fonts.inspect_upload,self.hass,user_input['file'])
+                async with self.hass.data.setdefault('awesome_fonts_lock',asyncio.Lock()):
+                    saved = await self.hass.async_add_executor_job(fonts.save_font,self.hass,*self.pending)
+                if not saved:
+                    return await self.async_step_replace_font()
+                self.hass.bus.async_fire('awesome_fonts_changed')
+                self.pending = None
+                return await self.async_step_manage_fonts()
+            except ValueError as exc:
+                errors['file'] = str(exc) if str(exc) in ('invalid_font','too_large') else 'invalid_font'
+            except Exception:
+                errors['file'] = 'upload_failed'
+        return self.async_show_form(step_id='add_font',data_schema=vol.Schema({vol.Required('file'):FileSelector(FileSelectorConfig(accept='.woff2,.woff,.ttf,.otf'))}),errors=errors)
+
+    async def async_step_replace_font(self,user_input=None):
+        if user_input is not None:
+            if user_input['confirm']:
+                async with self.hass.data.setdefault('awesome_fonts_lock',asyncio.Lock()):
+                    await self.hass.async_add_executor_job(fonts.save_font,self.hass,*self.pending,True)
+                self.hass.bus.async_fire('awesome_fonts_changed')
+            self.pending = None
+            return await self.async_step_manage_fonts()
+        return self.async_show_form(step_id='replace_font',data_schema=vol.Schema({vol.Required('confirm',default=False):bool}))
+
+    async def async_step_manage_fonts(self, user_input=None):
+        await fonts.async_initialize(self.hass)
+        entries = await self.hass.async_add_executor_job(fonts.read_library, self.hass)
+        errors = {}
+        if user_input is not None:
+            if user_input['action'] == 'add':
+                return await self.async_step_add_font()
+            if any(e['file'] == user_input.get('font') for e in entries):
+                self.selected = user_input['font']
+                return await self.async_step_delete_font()
+            errors['base'] = 'select_font'
+        choices = [{'value': e['file'], 'label': f"{e['family']} – {e['weight']} / {e['style']}"} for e in entries]
+        schema = {}
+        if choices:
+            schema[vol.Required('font', default=choices[0]['value'])] = SelectSelector(SelectSelectorConfig(options=choices, mode='dropdown'))
+        schema[vol.Required('action', default='add')] = SelectSelector(SelectSelectorConfig(options=['add', 'delete'] if choices else ['add'], translation_key='font_action', mode='list'))
+        return self.async_show_form(step_id='manage_fonts', data_schema=vol.Schema(schema), errors=errors)
+
+    async def async_step_delete_font(self, user_input=None):
+        return self.async_show_menu(step_id='delete_font', menu_options=['confirm_delete','cancel_delete'])
+
+    async def async_step_confirm_delete(self, user_input=None):
+        async with self.hass.data.setdefault('awesome_fonts_lock', asyncio.Lock()):
+            await self.hass.async_add_executor_job(fonts.delete_font, self.hass, self.selected)
+        self.hass.bus.async_fire('awesome_fonts_changed')
+        return await self.async_step_manage_fonts()
+
+    async def async_step_cancel_delete(self, user_input=None):
+        return await self.async_step_manage_fonts()
 
     async def async_step_design_mode_feature(
         self, user_input: dict[str, Any] | None = None,
@@ -681,6 +823,7 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
                 background_data = user_input["backgrounds"]
                 section_data = user_input["sections"]
                 font_data = user_input["fonts"]
+                family_data = user_input["font_families"]
                 text_color_data = user_input["text_colors"]
                 icon_data = user_input["icons"]
                 primary_color_data = user_input["primary_colors"]
@@ -809,6 +952,12 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
                 always_value = section_data.get(f"section_background_always_set_{group}", False)
                 new_options[f"section_background_always_set_{group}"] = "On" if always_value else "Off"
 
+            # Schriftarten
+            for kind in ("primary", "heading"):
+                key = f"font_family_{kind}_{group}"
+                selected = family_data.get(key, "__atc_theme_default__")
+                new_options[key] = "" if family_data.get("reset_font_families") or selected == "__atc_theme_default__" else selected
+
             # Schriftgrößen
             if font_data.get("reset_fonts", False):
                 for size, default_value in FONT_SIZES.items():
@@ -891,6 +1040,8 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
                                 errors={area_name: "invalid_sidebar_font_size"},
                             )
                         new_options[key] = int(value)
+                    elif name.endswith("_font_family"):
+                        new_options[key] = "" if value == "__atc_theme_default__" else value
                     elif "text_color" in name:
                         if not _valid_hex_color(value):
                             return self.async_show_form(
@@ -1161,6 +1312,22 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
                 section_fields[vol.Required(key, default=saved_value)] = selector.TextSelector()
         section_fields[vol.Optional("reset_sections", default=False)] = selector.BooleanSelector()
 
+        # Schriftarten aus der gemeinsamen Bibliothek, je Familie nur einmal.
+        entries = await self.hass.async_add_executor_job(fonts.read_library, self.hass)
+        families = sorted({e["family"] for e in entries if e.get("family")}, key=str.casefold)
+        family_fields = {}
+        for kind in ("primary", "heading"):
+            key = f"font_family_{kind}_{group}"
+            saved = options.get(key, "")
+            choices = [{"value": "__atc_theme_default__", "label": "Theme-Standard" if self.hass.config.language == "de" else "Theme default"}]
+            choices += [{"value": name, "label": name} for name in families]
+            if saved and saved not in families:
+                choices.append({"value": saved, "label": saved + " (missing)"})
+            family_fields[vol.Required(key, default=saved or "__atc_theme_default__")] = selector.SelectSelector(
+                selector.SelectSelectorConfig(options=choices, mode=selector.SelectSelectorMode.DROPDOWN)
+            )
+        family_fields[vol.Optional("reset_font_families", default=False)] = selector.BooleanSelector()
+
         # Schriftgrößen
         font_fields: dict[Any, Any] = {}
 
@@ -1238,6 +1405,14 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
                             mode=selector.NumberSelectorMode.BOX,
                             unit_of_measurement="px",
                         )
+                    )
+                elif name.endswith("_font_family"):
+                    choices = [{"value": "__atc_theme_default__", "label": "Theme-Standard" if self.hass.config.language == "de" else "Theme default"}]
+                    choices += [{"value": name, "label": name} for name in families]
+                    if saved and saved not in families:
+                        choices.append({"value": saved, "label": saved + " (missing)"})
+                    fields[vol.Required(key, default=saved or "__atc_theme_default__")] = selector.SelectSelector(
+                        selector.SelectSelectorConfig(options=choices, mode=selector.SelectSelectorMode.DROPDOWN)
                     )
                 elif "text_color" in name:
                     if not _valid_hex_color(saved):
@@ -1368,6 +1543,7 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
             vol.Required("sidebar"): section(vol.Schema(sidebar_fields), {"collapsed": True}),
             vol.Required("toolbar"): section(vol.Schema(toolbar_fields), {"collapsed": True}),
             vol.Required("icons"): section(vol.Schema(icon_fields), {"collapsed": True}),
+            vol.Required("font_families"): section(vol.Schema(family_fields), {"collapsed": True}),
             vol.Required("fonts"): section(vol.Schema(font_fields), {"collapsed": True}),
             vol.Required("text_colors"): section(vol.Schema(text_color_fields), {"collapsed": True}),
             vol.Required("primary_colors"): section(vol.Schema(primary_color_fields), {"collapsed": True}),

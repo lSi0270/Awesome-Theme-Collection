@@ -20,6 +20,8 @@ TRANSPARENT_WALLPAPER = "transparent.png"
 
 _LOGGER = logging.getLogger(__name__)
 
+FONT_FAMILY_DEFAULT = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', sans-serif"
+
 FONT_SIZE_DEFAULTS: dict[str, int] = {
     "xs": 11,
     "s": 12,
@@ -101,6 +103,7 @@ SIDEBAR_DEFAULTS = {
         "sidebar_title": "Home Assistant",
         "sidebar_item_fontsize": 18,
         "sidebar_item_selected_fontsize": 20,
+        "sidebar_font_family": "",
         "sidebar_item_text_color_dark": "#EEEEEE",
         "sidebar_item_selected_text_color_dark": "#111111",
         "sidebar_item_text_color_light": "#202020",
@@ -114,6 +117,7 @@ SIDEBAR_DEFAULTS = {
         "sidebar_title": "Home Assistant",
         "sidebar_item_fontsize": 18,
         "sidebar_item_selected_fontsize": 20,
+        "sidebar_font_family": "",
         "sidebar_item_text_color_dark": "#EEEEEE",
         "sidebar_item_selected_text_color_dark": "#111111",
         "sidebar_item_text_color_light": "#202020",
@@ -128,6 +132,7 @@ TOOLBAR_DEFAULTS = {
     "metal": {
         "toolbar_item_fontsize": 18,
         "toolbar_item_selected_fontsize": 18,
+        "toolbar_font_family": "",
         "toolbar_item_text_color_dark": "#CCCCCC",
         "toolbar_item_selected_text_color_dark": "#EEEEEE",
         "toolbar_item_text_color_light": "#404040",
@@ -140,6 +145,7 @@ TOOLBAR_DEFAULTS = {
     "leather": {
         "toolbar_item_fontsize": 18,
         "toolbar_item_selected_fontsize": 18,
+        "toolbar_font_family": "",
         "toolbar_item_text_color_dark": "#CCCCCC",
         "toolbar_item_selected_text_color_dark": "#EEEEEE",
         "toolbar_item_text_color_light": "#404040",
@@ -264,6 +270,7 @@ WALLPAPERS = (
 )
 
 DEFAULT_OPTIONS: dict[str, Any] = {
+    **{f"font_family_{kind}_{group}": "" for group in ("metal", "leather") for kind in ("primary", "heading")},
     "background_metal_dark": "/local/wallpaper/metal3_dark.jpg",
     "background_metal_light": "/local/wallpaper/metal_light.jpg",
     "background_popup_metal_dark": "/local/wallpaper/metal2_dark.jpg",
@@ -729,6 +736,9 @@ def _validate_options(options: dict[str, Any]) -> dict[str, Any]:
                             or int(value) != value or not 14 <= value <= 24):
                         raise ValueError(f"Ungültige Schriftgröße: {option_key}")
                     values[option_key] = int(value)
+                elif key.endswith("_font_family"):
+                    if not isinstance(value, str) or any(ord(c) < 32 for c in value):
+                        raise ValueError(f"Invalid font family: {option_key}")
                 elif "text_color" in key:
                     if not isinstance(value, str) or not re.fullmatch(r"#[0-9A-Fa-f]{6}", value.strip()):
                         raise ValueError(f"Ungültige Textfarbe: {option_key}")
@@ -986,6 +996,18 @@ def _render_theme(
             f"Der Marker {marker} kommt zu oft in {source.name} vor."
         )
 
+    # Schriftarten: CSS-String und YAML-String separat sicher kodieren.
+    for kind in ("primary", "heading"):
+        family = values.get(f"font_family_{kind}_{group}", "")
+        if not isinstance(family, str) or any(ord(c) < 32 for c in family):
+            raise ValueError("Invalid font family")
+        stack = (json.dumps(family, ensure_ascii=False) + ", " + FONT_FAMILY_DEFAULT) if family else FONT_FAMILY_DEFAULT
+        marker = f"ATC_FONT_FAMILY_{kind.upper()}_{suffix}"
+        pattern = re.compile(r'(?m)^([ \t]*custom-font-family-' + kind + r':[ \t]*).*?([ \t]+# ' + marker + r')$')
+        content, count = pattern.subn(lambda m: m[1] + json.dumps(stack, ensure_ascii=False) + m[2], content)
+        if count != 2:
+            raise ValueError(f"Invalid marker count: {marker}")
+
     # Schriftgrößen.
     for size in FONT_SIZE_DEFAULTS:
         key = f"font_size_{size}_{group}"
@@ -1142,6 +1164,12 @@ def _render_theme(
                 content, count = _replace_atc_value(content, marker, json.dumps(value, ensure_ascii=False)[1:-1])
             elif key.endswith("_fontsize"):
                 content, count = _replace_atc_value(content, marker, f"{value}px")
+            elif key.endswith("_font_family"):
+                stack = (json.dumps(value, ensure_ascii=False) + ", var(--custom-font-family-primary)") if value else "var(--custom-font-family-primary)"
+                pattern = re.compile(r'(?m)^([ \t]*' + ('custom-font-family-sidebar' if area == 'SIDEBAR' else 'custom-font-family-header') + r':[ \t]*).*?([ \t]+# ' + marker + r')$')
+                content, count = pattern.subn(lambda m: m[1] + json.dumps(stack, ensure_ascii=False) + m[2], content)
+                if count != 2:
+                    raise ValueError(f"Invalid marker count: {marker}")
             elif "text_color" in key:
                 content, count = _replace_atc_value(content, marker, value)
             elif "_background_color_" in key:
@@ -1476,12 +1504,12 @@ async def async_setup_entry(
 
     # Optional feature: failures must never prevent theme installation.
     try:
-        from .design_mode import async_register_design_mode_action
+        from .extensions.design_mode import async_register_design_mode_action
 
         if options.get("feature_design_mode", True):
             async_register_design_mode_action(hass)
         else:
-            from .design_mode import async_unregister_design_mode_action
+            from .extensions.design_mode import async_unregister_design_mode_action
             async_unregister_design_mode_action(hass)
     except Exception:
         _LOGGER.exception(
@@ -1491,13 +1519,20 @@ async def async_setup_entry(
 
     # Browser-side naming is isolated: registration failures cannot break themes.
     try:
-        from .ha_naming import async_setup_ha_naming
+        from .extensions.ha_naming import async_setup_ha_naming
         await async_setup_ha_naming(hass, options)
     except Exception:
         _LOGGER.exception(
             "Optionale HA-Namensgebung konnte nicht eingerichtet werden; "
             "die Themes bleiben verfügbar."
         )
+
+    # Shared fonts persist independently of either integration.
+    try:
+        from .extensions.font_library import async_initialize
+        await async_initialize(hass)
+    except Exception:
+        _LOGGER.exception("Shared font library initialization failed")
 
     selected = _selected_themes(options)
 
@@ -1627,7 +1662,7 @@ async def async_unload_entry(
 ) -> bool:
     """Unload the integration."""
     try:
-        from .design_mode import async_unregister_design_mode_action
+        from .extensions.design_mode import async_unregister_design_mode_action
 
         async_unregister_design_mode_action(hass)
     except Exception:
@@ -1635,7 +1670,7 @@ async def async_unload_entry(
             "Optionale Design-Modus-Aktion konnte nicht entfernt werden."
         )
     try:
-        from .ha_naming import async_disable_ha_naming
+        from .extensions.ha_naming import async_disable_ha_naming
         async_disable_ha_naming(hass)
     except Exception:
         _LOGGER.exception("Optionale HA-Namensgebung konnte nicht deaktiviert werden.")
