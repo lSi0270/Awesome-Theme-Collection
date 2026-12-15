@@ -4,24 +4,66 @@
 
 # Änderungen
 
+## v2.0.0
+
+Grundlegende Änderung der Render-Achitektur:
+
+Mit diesem Release ist es gelungen, nicht nur eine **massive Beschleunigung des Dashboard-Aufbaus** zu realisieren, sondern auch die **visuelle Qualität der Darstellung** stark zu verbessern, **ohne Abstriche beim Design** machen zu müssen.
+
+Dieses Release kommt mit einem eigenen Frontend-Patch, der es ermöglicht, ganz ohne UIX auszukommen und trotzdem das gesamte Design-Konzept zu erhalten.
+
+Alternativ kann UIX auch weiterhin für das Theme-Design genutzt werden, wenn der Patch deaktiviert wird in den Integrationseinstellungen (nicht empfehlenswert, da es den Verlust der größten Performancegewinne und der visuellen Qualität bedeutet).
+
+Wenn der Patch aktiv ist, kann UIX auch weiterhin dazu genutzt werden, individuelle Anpassungen bei einzelnen Karten vorzunehmen. Beides funktioniert auch zusammen.
+
+Hier nun die Verbesserungen im Einzelnen:
+
+**Performance – nahezu native Geschwindigkeit**
+- Deutlich reduzierte Renderzeiten.
+- 56,8 % weniger durchschnittliche Renderzeit gegenüber ATC v1.5 mit UIX (im normalisierten Benchmark).
+- Im Benchmark durchschnittlich nur 13,42 % zusätzliche Renderzeit gegenüber HA-Native.
+- Spürbar flüssigere Bedienung, insbesondere auf älteren Mobilgeräten.
+
+**Visuelle Qualität – korrektes Design ab dem ersten Rendering**
+- Kein störendes Aufblitzen.
+- Keine sichtbaren nachträglichen Änderungen von Farben, Schriften und Icongrößen.
+- Ruhigerer Dashboard-Aufbau und flüssigere Dashboard-Wechsel.
+- Vollständiger Erhalt der bisherigen Theme-Designs.
+
+Und besonders wichtig: Das wurde nicht durch eine Reduzierung der grafischen Effekte erreicht, sondern durch eine grundlegend neue Renderarchitektur.
+
+**Das Design bleibt. Die Wartezeit verschwindet.**
+
+Ursprünglich war nur eine Optimierung des UIX-Rendering geplant, was aber nicht den gewünschten Erfolg brachte. Diese Optimierungen sind aber für das UIX-Rendering enthalten, weshalb auch die Benchmarks der v2.0 im UIX-Modus besser ausfallen.
+
+Das alles wurde mit einem eigens entwickelten Benchmark in Zahlen belegt:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/ATC-v2.0-Render-Benchmark-DE.png" alt="ATC-v2.0-Render-Benchmark-DE.png" width="96%" />
+</p>
+
+*Messgrundlage: 4 Geräte, 8 Benchmark-Profile, 1.280 reguläre Einzelmessungen vor der Bereinigung; HA-Native = 100 %.*
+
+**Nach der Erstinstallation von Version 2.0 oder dem Update von einer älteren Version auf v2.0 ist ein Neustart erforderlich. Anschließend ist ein "Browser-Refresh" und in der Companion-App ein "Frontend-Cache zurücksetzen" notwendig!**
+
 ## v1.5.0
 
 Neue Funktionen und Bugfixes:
 
 - **neu** als **Zusatzfunktion: Schriftarten verwalten** ist es möglich eigene Schriftarten für die Nutzung im Theme hinzuzufügen oder auch wieder zu löschen (**Unterstützte Schriftformate: WOFF2, WOFF, TTF und OTF**).
-  Die hinzugefügten Schriftarten können dann in einigen Bereiche genutzt werden (Standard: Theme-Standard)
+  Die hinzugefügten Schriftarten können dann in einigen Bereichen genutzt werden (Standard: Theme-Standard)
 
 - **neu** ist der Bereich "**Schrift - Arten**" in beiden Theme-Bereichen getrennt. Hier kann die **Primärtext-Schriftart** (Namen, Beschriftungen, Statustexte usw.) und die **Überschriften-Schriftart** eingestellt werden.
-  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunktion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
 
 - **neu** im Bereich **Seitenleiste** kann jetzt auch eine **eigene Schriftart** eingestellt werden (unabhängig von den Einstellungen unter "Schrift - Arten").
-  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunktion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
   
 - **neu** im Bereich **Kopfleiste** kann jetzt auch eine **eigene Schriftart** eingestellt werden (unabhängig von den Einstellungen unter "Schrift - Arten").
-  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunktion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
 
 - **neu** als **Zusatzfunktion: Hintergründe verwalten** ist es möglich eigene Hintergründe für die Nutzung im Theme hinzuzufügen oder auch wieder zu löschen (**Unterstützte Bildformate: JPEG, PNG, WebP, GIF, BMP und AVIF**).
-  Ein manuelles kopieren von eigenen Hintergründen ist damit nicht mehr nötig. Die Hintergründe die mit der Integration ausgeliefert werden können hier nicht gelöscht werden.
+  Ein manuelles Kopieren von eigenen Hintergründen ist damit nicht mehr nötig. Die Hintergründe die mit der Integration ausgeliefert werden können hier nicht gelöscht werden.
 
 - Bugfix: manche Dialoge konnten unbeabsichtigt transparent werden.
 
@@ -30,15 +72,15 @@ Neue Funktionen und Bugfixes:
 Reines Bugfix-Release:
 
 - die aktivierte Zusatzfunktion "HA-Entitäten-Namen" konnte erhebliche Performanceprobleme verursachen, insbesondere auf größeren Installationen durch unnötige Aktualisierungen.
-  Ein besonderer Dank geht an "poolebd" für die Analyse und Melden dieses Problems auf Github und auch einer passenden Lösung dazu !
+  Ein besonderer Dank geht an "poolebd" für die Analyse und Melden dieses Problems auf GitHub und auch einer passenden Lösung dazu !
   
-- Fehler bei der Darstellung des bubble-card-seperators auf Firefox Browsern behoben
+- Fehler bei der Darstellung des bubble-card-separators auf Firefox Browsern behoben
  
 ## v1.4.0
 
 Einige inhaltliche Veränderungen und zusätzliche Möglichkeiten:
 
-- die 4 Flat-Themes entfallen, da jetzt das Karten-Design über die Integrations-Einstellungen festgelegt werden kann (unter anderm auch das FLAT-Design).
+- die 4 Flat-Themes entfallen, da jetzt das Karten-Design über die Integrations-Einstellungen festgelegt werden kann (unter anderem auch das FLAT-Design).
 
 - die Auswahl-Bereiche in den Theme-Bereichen entfallen ebenfalls, da jetzt die Auswahl im Hauptmenü für alle verbliebenen Themes erfolgt
 
@@ -48,7 +90,7 @@ Einige inhaltliche Veränderungen und zusätzliche Möglichkeiten:
 - **neu** als **Zusatzfunktion: Design-Modus-Steuerung** ist es jetzt per Automation möglich den Hell- oder Dunkel-Modus zu steuern vom Theme oder auch optional ein anderes Theme einzustellen per Automation (z.B. bei Sonnenaufgang in den Hell-Modus zu wechseln und bei Sonnenuntergang wieder zum Dunkel-Modus)
    Es wird eine Aktion dafür hinterlegt: Als Aktion "Awesome Theme Collection: Design-Modus und Theme einstellen" auswählen und entsprechend konfigurieren. Die Funktion kann in den Integrations-Einstellungen auch deaktiviert werden. Voreingestellt ist diese Funktion aktiviert.
  
-- **neu** als **Zusatzfunktion: HA-Entitäten-Namen** ist es möglich die Namesgebung von Home Assistant wieder optional auf das Verhalten vor HA 2026.11.0 anzupassen. Die Funktion kann in den Integrations-Einstellungen auch deaktiviert werden. Voreingestellt ist diese Funktion aktiviert und nach dem alten Names-Schema vor HA 2026.11.0.
+- **neu** als **Zusatzfunktion: HA-Entitäten-Namen** ist es möglich die Namensgebung von Home Assistant wieder optional auf das Verhalten vor HA 2026.11.0 anzupassen. Die Funktion kann in den Integrations-Einstellungen auch deaktiviert werden. Voreingestellt ist diese Funktion aktiviert und nach dem alten Namensschema vor HA 2026.11.0.
   
 - "Icons mit Leuchtschein" funktioniert jetzt auch mit Bubble-Cards und Mushroom-Cards wie es soll 
 
@@ -57,9 +99,9 @@ Einige inhaltliche Veränderungen und zusätzliche Möglichkeiten:
 Weitere neue persönliche Einstellmöglichkeiten sind dazu gekommen:
 
 - Im Bereich "Abschnitte" kann ein Bild- und Farbhintergrund (Linear-Gradient) für die Abschnitte festgelegt werden. Getrennt für den Dunkel- und Hell-Modus.
-   Der Schalter "Hintergrund immer aktiv" bewirkt das immer ein Hintergrund hinter jeden Abschnitt gelegt wird, auch wenn in den Einstellungen des Abschnitts kein Hintergrund ausgewählt ist.
+   Der Schalter "Hintergrund immer aktiv" bewirkt, dass immer ein Hintergrund hinter jeden Abschnitt gelegt wird, auch wenn in den Einstellungen des Abschnitts kein Hintergrund ausgewählt ist.
    
- - Im neuen Bereich "Karten" wird jetzt der global geltene Karten-Radius eingestellt (alle HA-Karten, Bubble-Karten, Mushroom-Karten und sonstige Custom-Karten). Aussdem gibt es einen neuen Schalter "Bedienelemente mit Kartenhintergrund" der wie der Name schon sagt den Kartenhintergrund auch hinter die Bedienelemente legt (z.B. Cover-Controls, Bubble-Sub-Buttons, Mushroom-Control-Buttons)
+ - Im neuen Bereich "Karten" wird jetzt der global geltende Karten-Radius eingestellt (alle HA-Karten, Bubble-Karten, Mushroom-Karten und sonstige Custom-Karten). Außerdem gibt es einen neuen Schalter "Bedienelemente mit Kartenhintergrund" der wie der Name schon sagt den Kartenhintergrund auch hinter die Bedienelemente legt (z.B. Cover-Controls, Bubble-Sub-Buttons, Mushroom-Control-Buttons)
  
 - Im neuen Bereich "Seitenleiste" (Sidebar) können folgende Einstellungen gemacht werden. 
    1. Eigenen Titel im Kopf festlegen (anstatt "Home Assistant"). 
@@ -74,7 +116,7 @@ Weitere neue persönliche Einstellmöglichkeiten sind dazu gekommen:
 
 - die ausgewählten Seitenleiste-Hintergründe werden automatisch auch für die Benachrichtigungen-Seite benutzt
 
-- Im Bereich Icons gibt es einen neuen Schalter "Icons mit Leuchtschein" der bewirkt das Icons mit Status "An" einen Leuchtschein in Zustandsfarbe bekommen z.B. eingeschaltete Lampen, Steckdosen, Schalter usw.
+- Im Bereich Icons gibt es einen neuen Schalter "Icons mit Leuchtschein" der bewirkt, dass Icons mit Status "An" einen Leuchtschein in Zustandsfarbe bekommen z.B. eingeschaltete Lampen, Steckdosen, Schalter usw.
 
 ## v1.2.0
 
@@ -152,6 +194,46 @@ Die persönlichen Einstellmöglichkeiten wurden nochmal deutlich erweitert:
 
 
 # Changes
+
+## v2.0.0
+
+Fundamental change to the rendering architecture:
+
+With this release, we have not only achieved a **massive improvement in dashboard rendering speed** but also significantly **improved the visual quality** of the rendering without compromising the design.
+
+This release comes with its own frontend patch, which makes it possible to run entirely without UIX while retaining the complete design concept.
+
+Alternatively, UIX can still be used for theme styling by disabling the patch in the integration settings (not recommended, as it results in a loss of the greatest performance gains and visual quality).
+
+When the patch is active, UIX can still be used to customize individual cards. Both can work together.
+
+Here are the improvements in detail:
+
+**Performance – near-native speed**
+- Significantly reduced rendering times.
+- 56.8% reduction in average rendering time compared to ATC v1.5 with UIX (in the normalized benchmark).
+- In the benchmark, only 13.42% additional rendering time on average compared to HA-Native.
+- Noticeably smoother operation, especially on older mobile devices.
+
+**Visual quality – correct design from the very first render**
+- No distracting flashes.
+- No visible subsequent changes to colors, fonts or icon sizes.
+- Smoother dashboard rendering and transitions between dashboards.
+- Full preservation of the existing theme designs.
+
+Most importantly, we achieved this not by reducing graphical effects, but through a fundamentally new rendering architecture.
+
+**The design stays. The wait disappears.**
+
+Originally, the plan was simply to optimize UIX rendering, but that did not yield the desired results. However, these optimizations are included for UIX rendering, which is why the v2.0 benchmarks perform better in UIX mode.
+
+All of this is backed up by measurements from a specially developed benchmark:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/ATC-v2.0-Render-Benchmark-EN.png" alt="ATC-v2.0-Render-Benchmark-EN.png" width="96%" />
+</p>
+
+*Benchmark basis: 4 devices, 8 benchmark profiles, 1,280 regular individual measurements before trimming; HA-Native = 100%.*
 
 ## v1.5.0
 
@@ -273,6 +355,8 @@ The range of personalisation options has been significantly expanded once again:
 - state-active-color (light) corrected
 
 ## v1.0.4
+
+- Theme selection in the integration settings
 
 - no more error messages in the log after a restart
 

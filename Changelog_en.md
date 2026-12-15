@@ -4,6 +4,48 @@
 
 # Changes
 
+## v2.0.0
+
+Fundamental change to the rendering architecture:
+
+With this release, we have not only achieved a **massive improvement in dashboard rendering speed** but also significantly **improved the visual quality** of the rendering without compromising the design.
+
+This release comes with its own frontend patch, which makes it possible to run entirely without UIX while retaining the complete design concept.
+
+Alternatively, UIX can still be used for theme styling by disabling the patch in the integration settings (not recommended, as it results in a loss of the greatest performance gains and visual quality).
+
+When the patch is active, UIX can still be used to customize individual cards. Both can work together.
+
+Here are the improvements in detail:
+
+**Performance – near-native speed**
+- Significantly reduced rendering times.
+- 56.8% reduction in average rendering time compared to ATC v1.5 with UIX (in the normalized benchmark).
+- In the benchmark, only 13.42% additional rendering time on average compared to HA-Native.
+- Noticeably smoother operation, especially on older mobile devices.
+
+**Visual quality – correct design from the very first render**
+- No distracting flashes.
+- No visible subsequent changes to colors, fonts or icon sizes.
+- Smoother dashboard rendering and transitions between dashboards.
+- Full preservation of the existing theme designs.
+
+And most importantly: This was not achieved by reducing the graphical effects, but through a fundamentally new rendering architecture.
+
+**The design stays. The wait disappears.**
+
+Originally, the plan was simply to optimize UIX rendering, but that did not yield the desired results. However, these optimizations are included for UIX rendering, which is why the v2.0 benchmarks perform better in UIX mode.
+
+All of this is backed up by measurements from a specially developed benchmark:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/ATC-v2.0-Render-Benchmark-EN.png" alt="ATC-v2.0-Render-Benchmark-EN.png" width="96%" />
+</p>
+
+*Benchmark basis: 4 devices, 8 benchmark profiles, 1,280 regular individual measurements before trimming; HA-Native = 100%.*
+
+**After installing version 2.0 for the first time or upgrading from an earlier version to v2.0, a restart is required. Afterward, you must refresh your browser and “reset the frontend cache” in the Companion app!**
+
 ## v1.5.0
 
 New features and bug fixes:
@@ -124,6 +166,8 @@ The range of personalisation options has been significantly expanded once again:
 - state-active-color (light) corrected
 
 ## v1.0.4
+
+- Theme selection in the integration settings
 
 - no more error messages in the log after a restart
 

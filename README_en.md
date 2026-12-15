@@ -4,15 +4,18 @@
 
 # Awesome Theme Collection
 
-This is a collection of 4 UIX themes featuring 8 different card designs and matching backgrounds for Home Assistant. The themes style (almost) all standard HA cards, custom cards, bubble cards and mushroom cards with a consistent look.
+This is a collection of 4 themes featuring 8 different card designs and matching backgrounds for Home Assistant. The themes style (almost) all standard HA cards, custom cards, bubble cards and mushroom cards with a consistent look.
 
 In addition, all pages (settings, profiles, etc.), dialogue boxes, bubble card pop-ups, sections, the sidebar and the header toolbar will be given an image background.
+
+Starting with version 2.0, a dedicated front-end patch is included that allows rendering to take place entirely without UIX. This results in **a massive improvement in rendering speed and visual quality**.
 
 The themes use the same color scheme but differ in terms of card styling—with or without shadows—and the choice of background.
 
 In addition, you can make many further adjustments in the integration settings to customize the themes even more to your personal taste.
 
 [Installation](#installation-instructions) · [Settings](#settings) · [Changes](#changes)
+
 ## Included Themes
 
 - Awesome-Metal-Shadows-UIX
@@ -45,7 +48,7 @@ In addition, you can make many further adjustments in the integration settings t
 
 ## Included Card Designs
 
-- Standard, Standard-Invers
+- Standard, Standard Inverse
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Standard_dark.jpg" alt="Design_Standard_dark" width="24%" />
@@ -63,7 +66,7 @@ In addition, you can make many further adjustments in the integration settings t
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Soft3D_light.jpg" alt="Design_Soft3D_light" width="24%" />
 </p>
 
-- Diagonal, Diagonal-Invers
+- Diagonal, Diagonal Inverse
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Diagonal_dark.jpg" alt="Design_Diagonal_dark" width="24%" />
@@ -72,7 +75,7 @@ In addition, you can make many further adjustments in the integration settings t
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Diagonal_Invers_light.jpg" alt="Design_Diagonal_Invers_light" width="24%" />
 </p>
 
-- Radial, Radial-Invers
+- Radial, Radial Inverse
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Radial_dark.jpg" alt="Design_Radial_dark" width="24%" />
@@ -84,8 +87,7 @@ In addition, you can make many further adjustments in the integration settings t
 
 To use them, the themes must be loaded when Home Assistant starts (see [installation instructions](#installation-instructions)).
 
-As the themes make extensive use of the UIX extension, the UIX extension must be installed to achieve the intended look (see installation instructions).
-It will work without UIX, but will then simply look like a standard HA theme with a different color scheme. The themes are aimed at anyone who doesn’t want to style everything manually but still wants an attractive, consistent look.
+Since version 2.0, UIX is no longer required to achieve the intended look. The integrated ATC frontend patch handles styling by default. Alternatively, UIX can still be used for theme rendering. The existing theme names ending in `-UIX` remain unchanged. The themes are aimed at anyone who doesn’t want to style everything manually but still wants an attractive, consistent look.
 
 Special thanks go to Piranha1605 for his HATG (https://github.com/Piranha1605/ha-theme-generator) and Lint-Free-Technology for the UIX extension (https://github.com/Lint-Free-Technology/uix).
 Without them, this collection of themes would never become reality.
@@ -95,6 +97,8 @@ Without them, this collection of themes would never become reality.
 ## Installation instructions
 
 Please follow the steps below carefully to ensure everything works smoothly!
+
+**Requirement:** Home Assistant 2025.8.0 or later (according to HACS metadata).
 
 ### 1. Home Assistant configuration
 
@@ -106,7 +110,9 @@ To ensure Home Assistant can use the installed themes, add the following to your
 
 - After changing `configuration.yaml`, restart Home Assistant.
 
-### 2. Install the UIX extension
+### 2. Install the UIX extension (optional)
+
+As of v2.0, UIX is no longer required to achieve the intended styling. If you want to use the ATC frontend patch and do not need UIX for custom styling, skip this step.
 
 - If the UIX extension is already installed and the UIX settings have been configured under ‘Experimental settings’, please skip to step 3.
 
@@ -114,13 +120,12 @@ To ensure Home Assistant can use the installed themes, add the following to your
 
 - Open Integration and then click on the ‘cog’ (Configure).
 
-- Select `Experimental settings` and tick `Always patch ha-card` and `Style frame panels loaded as iframe` (this is necessary to ensure that all parts of the theme work as they should)
-
+- Select `Experimental settings` and tick `Always patch ha-card` and `Style frame panels loaded as iframe` (required for the alternative UIX theme rendering mode).
 
 ### 3. Installing the Awesome Theme Collection
 
 <p>
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=lSi0270&amp;repository=awesome-theme-collection&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Repository in Home Assistant öffnen" height="32"></a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=lSi0270&amp;repository=awesome-theme-collection&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open repository in Home Assistant" height="32"></a>
 </p>
 or
 
@@ -131,6 +136,8 @@ or
 
 The integration automatically creates the necessary directories for the themes (`/config/themes/`) and for the wallpapers (`/config/www/wallpaper/`).
 
+**After installing version 2.0 for the first time or upgrading from an earlier version to v2.0, a restart is required. Afterward, you must refresh your browser and "reset the frontend cache" in the Companion app!**
+
 ### 4. Have fun
 
 I certainly hope that some of you will enjoy it as much as I do.
@@ -140,9 +147,10 @@ I certainly hope that some of you will enjoy it as much as I do.
 
 ## Settings
 
-Various changes can be made in the integration settings. There are 3 sub-menus.
+Various changes can be made in the integration settings. There are five submenus.
 
 - Selection
+- Rendering
 - Awesome Metal Themes
 - Awesome Leather Themes
 - Additional Features
@@ -156,6 +164,17 @@ Selecting an option opens the corresponding dialog box.
 - Themes are re-enabled after activation; this means they are not completely deleted when deactivated and remain available at any time in the integration settings (as long as the integration is not uninstalled).
 
 - If both themes from a theme category are deactivated, the corresponding menu item is also deactivated (Awesome Metal Themes or Awesome Leather Themes).
+
+## Rendering
+
+**"Enable ATC Frontend Patch" is selected by default**. This ensures that the new frontend patch is used for rendering. If there are any changes to the HA frontend architecture, adjustments to the patch may be necessary. In that case, UIX rendering is available as an alternative, provided UIX is installed and configured as described in step 2.
+
+The frontend patch implements all necessary design adjustments before the dashboard cards are first displayed. This not only **significantly speeds up the rendering process** but also **prevents visual artifacts** that result from retroactively adjusting the design.
+Its use is therefore strongly recommended.
+
+**Home Assistant must be restarted after changes to the rendering method!**
+
+On frontend startup and reconnection, ATC checks whether the rendering mode or loaded patch version differs from the current one. If necessary, a notification prompts you to reload the frontend.
 
 ## Awesome Metal Themes
 
@@ -217,7 +236,7 @@ Since the card design can now be set here, all 4 Flat Design themes are no longe
 - Additionally, you can set the **card radius for all cards**. This applies to all HA cards, Bubble cards, Mushroom cards, and other custom cards. This ensures a consistent card design. Bubble cards typically have a significantly larger radius (28px).
 If desired, you can adjust all other cards to match this setting.
 
-- **Controls with Map Background** ensures that the controls (Cover Control buttons, Bubble Sub-Control buttons, Mushroom Control buttons) also adopt the map style.
+- **Control buttons with card background** ensures that the controls (Cover Control buttons, Bubble Sub-Control buttons, Mushroom Control buttons) also adopt the card style.
 
 If **"Reset to Default"** is enabled, **clicking "OK" will restore the default settings in this section.**
 
@@ -229,7 +248,7 @@ The following settings are available for the sidebar.
 
 - **Item font size** for not selected items (default: 18px) and Selected item font size (default: 20px). Adjustable from 14px to 24px.
 
-- **Font-family** for the sidebar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" add-on**.
+- **Font-family** for the sidebar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" feature**.
 
 - **Item text color** for not selected items in dark mode and Selected item text color for the selected item in dark mode.
 
@@ -247,9 +266,9 @@ If **"Reset to default"** is enabled, **clicking "OK" will restore the default s
 
 The following settings are available for the header toolbar.
 
-- **Item font size** for not selected items (default: 18px) and Selected item font size (default: 20px). Adjustable from 14px to 24px.
+- **Item font size** for not selected items (default: 18px) and Selected item font size (default: 18px). Adjustable from 14px to 24px.
 
-- **Font-family** for the header toolbar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" add-on**.
+- **Font-family** for the header toolbar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" feature**.
 
 - **Item text color** for not selected items in dark mode and Selected item text color for the selected item in dark mode.
 
@@ -269,7 +288,7 @@ If **"Reset to default"** is enabled, **clicking "OK" will restore the default s
 
 - The **"Icons with a glow"** toggle causes all icons with the "On" status to have a glow in the status color, e.g. switched-on lamps, sockets, switches, etc.
 
-- The icon color only applies when the feature is disabled and can be set separately for dark and light modes.
+- The icon color only applies to icons in the off or disabled state and can be set separately for dark and light modes.
 
 If **"Reset to default"** is enabled, **clicking "OK" will restore the default settings in this section.**
 
@@ -286,7 +305,7 @@ Values between 8 and 46px are permitted (**selecting sizes that are too large ma
 
 The standards and their intended uses are:
 - font-size-xs (small status indicators, brief notes, compact labels), font-size-s (secondary text, subtitles, timestamps, small captions),
-- font-size-m (normal text, standard labels, entity names), font-size-l (emphasised text, important status information, map headings)
+- font-size-m (normal text, standard labels, entity names), font-size-l (emphasised text, important status information, card headings)
 - font-size-xl (larger headings, section titles), font-size-2xl (main headings, prominent values)
 - font-size-3xl (large headings, important measured values), font-size-4xl (very large key figures, temperature or energy consumption)
 - font-size-5xl (particularly prominent numbers, e.g. on a wall-mounted display)
@@ -320,7 +339,7 @@ All settings are the same as in the Awesome Metal Themes section. See [**Awesome
 
 ## Additional Features
 
-The following additional features are included in the package starting with v1.4.0.
+The following additional features are included. Design Mode Control and HA Entity Names were introduced in v1.4.0, and font and background management in v1.5.0.
 
 ### Design Mode Control
 
@@ -332,11 +351,11 @@ The following additional features are included in the package starting with v1.4
 
 ### HA entity names
 
-- With this add-on, Home Assistant’s naming convention can optionally be reverted to the behavior prior to HA 2026.11.0. “Opt-out” means that only the entity name is displayed, rather than the compound name that HA introduced starting with version 2026.11.0.
+- With this feature, Home Assistant’s naming convention can optionally be reverted to the behavior prior to HA 2026.11.0. “Opt-out” means that only the entity name is displayed, rather than the compound name that HA introduced starting with version 2026.11.0.
 
-- However, this add-on can also be disabled via a toggle if “Enable HA Entity Names” is turned off.
+- However, this feature can also be disabled via a toggle if “Enable HA Entity Names” is turned off.
 
-- The add-on was implemented using the same principle as the HA No-Device prefix (https://github.com/tcrgit/ha-no-device-prefix).
+- The feature was implemented using the same principle as the HA No-Device prefix (https://github.com/tcrgit/ha-no-device-prefix).
 
 - This feature is enabled by default
 
@@ -372,6 +391,48 @@ The backgrounds included with the integration cannot be deleted here.
 
 
 ## Changes
+
+### v2.0.0
+
+Fundamental change to the rendering architecture:
+
+With this release, we have not only achieved a **massive improvement in dashboard rendering speed** but also significantly **improved the visual quality** of the rendering without compromising the design.
+
+This release comes with its own frontend patch, which makes it possible to run entirely without UIX while retaining the complete design concept.
+
+Alternatively, UIX can still be used for theme styling by disabling the patch in the integration settings (not recommended, as it results in a loss of the greatest performance gains and visual quality).
+
+When the patch is active, UIX can still be used to customize individual cards. Both can work together.
+
+Here are the improvements in detail:
+
+**Performance – near-native speed**
+- Significantly reduced rendering times.
+- 56.8% reduction in average rendering time compared to ATC v1.5 with UIX (in the normalized benchmark).
+- In the benchmark, only 13.42% additional rendering time on average compared to HA-Native.
+- Noticeably smoother operation, especially on older mobile devices.
+
+**Visual quality – correct design from the very first render**
+- No distracting flashes.
+- No visible subsequent changes to colors, fonts or icon sizes.
+- Smoother dashboard rendering and transitions between dashboards.
+- Full preservation of the existing theme designs.
+
+And most importantly: This was not achieved by reducing the graphical effects, but through a fundamentally new rendering architecture.
+
+**The design stays. The wait disappears.**
+
+Originally, the plan was simply to optimize UIX rendering, but that did not yield the desired results. However, these optimizations are included for UIX rendering, which is why the v2.0 benchmarks perform better in UIX mode.
+
+All of this is backed up by measurements from a specially developed benchmark:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/ATC-v2.0-Render-Benchmark-EN.png" alt="ATC-v2.0-Render-Benchmark-EN.png" width="96%" />
+</p>
+
+*Benchmark basis: 4 devices, 8 benchmark profiles, 1,280 regular individual measurements before trimming; HA-Native = 100%.*
+
+**After installing version 2.0 for the first time or upgrading from an earlier version to v2.0, a restart is required. Afterward, you must refresh your browser and “reset the frontend cache” in the Companion app!**
 
 ### v1.5.0
 
@@ -493,6 +554,8 @@ The range of personalisation options has been significantly expanded once again:
 - state-active-color (light) corrected
 
 ### v1.0.4
+
+- Theme selection in the integration settings
 
 - no more error messages in the log after a restart
 

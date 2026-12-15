@@ -4,9 +4,11 @@
 
 # Awesome Theme Kollektion
 
-Das ist eine Kollektion von 4 UIX-Themes mit 8 verschiedenen Karten-Designs und passenden Hintergründen für Home Assistant. Die Themes stylen (fast) alle HA-Standard-Karten, Custom-Karten, Bubble-Karten und Mushroom-Karten mit einem einheitlichen Aussehen.
+Das ist eine Kollektion von 4 Themes mit 8 verschiedenen Karten-Designs und passenden Hintergründen für Home Assistant. Die Themes stylen (fast) alle HA-Standard-Karten, Custom-Karten, Bubble-Karten und Mushroom-Karten mit einem einheitlichen Aussehen.
 
 Zusätzlich werden alle Seiten (Einstellungen, Profile usw.), Dialoge, Bubble-Card-Popups, Abschnitte, Seitenleiste, Kopfleiste mit einem Bild-Hintergrund versehen. 
+
+Seit der Version 2.0 wird ein eigener Frontend-Patch mitgeliefert, der es ermöglicht, ganz ohne UIX für das Rendering auszukommen. Das führt zu einer **massiven Beschleunigung der Darstellung und Verbesserung der visuellen Qualität**.
 
 Die Themes nutzen das gleiche Farbschema, unterscheiden sich beim Kartenstyling, mit Schatten oder Ohne und der Wahl des Hintergrundes.
 
@@ -83,20 +85,21 @@ Zusätzlich können in den Integrations-Einstellungen noch viele nachträgliche 
 </p>
 
 
-Für die Nutzung ist es erforderlich, das die Themes beim Start von Home Assistant geladen werden (siehe [Installationsanweisungen](#installationsanweisungen)). 
+Für die Nutzung ist es erforderlich, dass die Themes beim Start von Home Assistant geladen werden (siehe [Installationsanweisungen](#installationsanweisungen)). 
 
-Da die Themes intensiven Gebrauch von der UIX-Erweiterung machen, ist es für das vorgesehene Aussehen erforderlich das die UIX-Erweiterung installiert ist (siehe Installationsanweisungen).
-Ohne UIX funktioniert es auch, aber sieht dann nur nach einem Standard-HA-Theme mit anderer Farbpalette aus. Die Themes richten sich an Alle die nicht alles von Hand stylen wollen, aber trotzdem ein schönes, gleichmäßiges Aussehen haben wollen.
+Seit Version 2.0 ist UIX für das vorgesehene Aussehen nicht mehr erforderlich. Der integrierte ATC Frontend-Patch übernimmt standardmäßig die Designanpassungen. Alternativ kann UIX weiterhin für das Theme-Rendering verwendet werden. Die bisherigen Theme-Namen mit der Endung `-UIX` bleiben erhalten. Die Themes richten sich an Alle die nicht alles von Hand stylen wollen, aber trotzdem ein schönes, gleichmäßiges Aussehen haben wollen.
 
 Besonderer Dank geht an Piranha1605 für seinen HATG (https://github.com/Piranha1605/ha-theme-generator) und Lint-Free-Technology für die UIX-Erweiterung (https://github.com/Lint-Free-Technology/uix).
-Ohne die Beiden wäre die Themes-Kollektion nicht enstanden.
+Ohne die Beiden wäre die Themes-Kollektion nicht entstanden.
 
 [🏠 Anfang](#awesome-theme-kollektion)
 
 
 ## Installationsanweisungen
 
-Bitte gehen Sie die folgenden Schritte genau durch, um eine reibungslose Funktion zu gewährleisten !
+Bitte gehen Sie die folgenden Schritte genau durch, um eine reibungslose Funktion zu gewährleisten!
+
+**Voraussetzung:** Home Assistant 2025.8.0 oder neuer (laut HACS-Metadaten).
 
 ### 1. Home Assistant Konfiguration
 
@@ -109,7 +112,9 @@ Damit Home Assistant die installierten Themes auch nutzen kann, füge Folgendes 
 
 - Nach der Änderung der `configuration.yaml`, Home Assistant neu starten.
 
-### 2. UIX-Erweiterung installieren
+### 2. UIX-Erweiterung installieren (optional)
+
+Seit v2.0 ist UIX für das gewünschte Styling nicht mehr erforderlich. Wenn du den ATC Frontend-Patch nutzen möchtest und UIX nicht für eigene Anpassungen benötigst, überspringe diesen Schritt.
 
 - Wenn die UIX-Erweiterung bereits installiert ist und die UIX-Einstellungen in "Experimental settings" gemacht sind, bitte zu 3. springen.
 
@@ -117,7 +122,7 @@ Damit Home Assistant die installierten Themes auch nutzen kann, füge Folgendes 
 
 -  Integration öffnen und dann auf das "Zahnrad" (Konfigurieren) klicken.
 
-- `Experimental settings` auswählen und `Always patch ha-card` und `Style frame panels loaded as iframe` anhaken (notwendig damit alle Teile des Themes auch so funktionieren wie sie sollen)
+- `Experimental settings` auswählen und `Always patch ha-card` und `Style frame panels loaded as iframe` anhaken (erforderlich für das alternative Theme-Rendering mit UIX).
 
 ### 3. Installation der Awesome Theme Kollektion
 
@@ -134,9 +139,11 @@ oder
 
 Die Integration legt automatisch die erforderlichen Verzeichnisse an für die Themes (`/config/themes/`) und für die Hintergründe (`/config/www/wallpaper/`).
 
+**Nach der Erstinstallation von Version 2.0 oder dem Update von einer älteren Version auf v2.0 ist ein Neustart erforderlich. Anschließend ist ein "Browser-Refresh" und in der Companion-App ein "Frontend-Cache zurücksetzen" notwendig!**
+
 ### 4. Spaß haben
 
-Ich hoffe es zumindest, das es dem Einen oder Anderen auch so gut gefällt wie mir selbst.
+Ich hoffe es zumindest, dass es dem einen oder anderen auch so gut gefällt wie mir selbst.
 
 [🏠 Anfang](#awesome-theme-kollektion)
 
@@ -144,34 +151,45 @@ Ich hoffe es zumindest, das es dem Einen oder Anderen auch so gut gefällt wie m
 
 ## Einstellungen
 
-In den Integration-Einstellungen könne diverse Modifikationen vorgenommen werden. Es gibt 3 Untermenüs.
+In den Integrationseinstellungen können diverse Modifikationen vorgenommen werden. Es gibt fünf Untermenüs.
 
 - Auswahl
+- Rendering
 - Awesome-Metall-Themes
 - Awesome-Leder-Themes
 - Zusatzfunktionen
 
-Eine Auswähl öffnet das passende Dialogfenster.
+Eine Auswahl öffnet das passende Dialogfenster.
 
 ## Auswahl
 
-- Hier können die Themes ausgewählt werden, die verfügbar sein sollen. Das heisst wenn einzeln Themes deaktiviert werden, sind diese Themes nicht mehr auswählbar auf der Profile-Einstellungsseite (werden aus dem öffentlichen Bereich entfernt).
+- Hier können die Themes ausgewählt werden, die verfügbar sein sollen. Das heißt wenn einzeln Themes deaktiviert werden, sind diese Themes nicht mehr auswählbar auf der Profile-Einstellungsseite (werden aus dem öffentlichen Bereich entfernt).
 
-- Die Themes werden nach Aktivierung wieder freigegeben, das heisst Sie werden bei Deaktivierung nicht komplett gelöscht und sind in den Integration-Einstellungen jederzeit wieder verfügbar (solange die Integration nicht deinstalliert wird).
+- Die Themes werden nach Aktivierung wieder freigegeben, das heißt Sie werden bei Deaktivierung nicht komplett gelöscht und sind in den Integration-Einstellungen jederzeit wieder verfügbar (solange die Integration nicht deinstalliert wird).
 
 - Wenn beide Themes aus einem Themen-Bereich deaktiviert werden wird auch der dazugehörige Menüeintrag deaktiviert (Awesome-Metall-Themes oder Awesome-Leder-Themes)
+
+## Rendering
+
+**"ATC Frontend-Patch aktivieren" ist standardmäßig voreingestellt**. Dadurch wird der neue Frontend-Patch für das Rendering benutzt. Sollte sich an der HA-Frontend-Architektur etwas ändern, sind möglicherweise Anpassungen für den Patch notwendig. Es steht dann alternativ das UIX-Rendering zur Verfügung, sofern UIX installiert und wie in Schritt 2 beschrieben konfiguriert ist.
+
+Der Frontend-Patch implementiert alle erforderlichen Designanpassungen vor der ersten Darstellung der Dashboard-Karten. Das führt nicht nur zu einer **massiven Beschleunigung des Rendering** sondern **vermeidet visuelle Effekte** die durch das nachträgliche Anpassen des Designs entstehen.
+Eine Nutzung wird daher dringend empfohlen.
+
+**Nach Änderungen an der Rendermethode ist ein Neustart von Home Assistant erforderlich!**
+
+Beim Start des Frontends und bei einer erneuten Verbindung wird geprüft, ob die Rendermethode oder die geladene Patch-Version von der aktuellen Version abweicht. Bei Bedarf erscheint ein Hinweis zum Neuladen des Frontends.
 
 ## Awesome-Metall-Themes
 
 Hier werden alle Einstellungen die die Metall-Themes betreffen gemacht und sind unabhängig vom Leder-Themes-Bereich.
-
 
 ### Hintergründe
 
 - Hier können die **Bild- und Farb-Hintergründe für Dashboard- und Popup-Hintergrund (Dialoge, Bubble-Card Popups)** eingestellt werden (oder auch eine Kombination von Beiden).
 
 - Es stehen alle Bilder die in `/config/www/wallpaper/` hinterlegt sind zur Verfügung. Neue eigene Hintergründe können über die **Zusatzfunktion: Hintergründe verwalten** hinzugefügt oder gelöscht werden.
-Es sind bereits ein paar **Hintergründe zur Auswahl** mit dabei (Passend mit _dark und _light gekennzeichnet). Ein manuelles kopieren/löschen ist nicht mehr notwendig.
+Es sind bereits ein paar **Hintergründe zur Auswahl** mit dabei (Passend mit _dark und _light gekennzeichnet). Ein manuelles Kopieren/Löschen ist nicht mehr notwendig.
 
 - Unterteilt ist der Bereich in **"Dashboard" und "Popups"** mit je einer Bild- und Farbauswahl für **"Dunkel" und "Hell"-Modus**.
 
@@ -180,9 +198,9 @@ Das Gleiche gilt auch für die anderen Felder im gleichen Maße.
 
 - Es kann unter der Bildauswahl auch "Transparent" ausgewählt werden (wenn kein Bildhintergrund gewünscht). Alternativ kann in den rgba-Werten der Alpha auf 1 gesetzt werden (Farbe dann 100% deckend).
 
-**Farbwert und Linear-Grandient nur verändern wenn man weiss was man tut, da ich nicht garantieren kann ob wirklich alle Falscheingaben abgefangen werden.**
+**Farbwert und Linear-Gradient nur verändern wenn man weiss was man tut, da ich nicht garantieren kann ob wirklich alle Falscheingaben abgefangen werden.**
 
-**Wenn ein Linear-Gradient-Generator verwendet wird, bitte nur den eigentlichen Gradienten kopieren. Das heisst ohne "background: " am Anfang und ohne ";" am Ende, da sonst der Wert als ungültig abgelehnt wird.**
+**Wenn ein Linear-Gradient-Generator verwendet wird, bitte nur den eigentlichen Gradienten kopieren. Das heißt ohne "background: " am Anfang und ohne ";" am Ende, da sonst der Wert als ungültig abgelehnt wird.**
 
 - Es ist nur **ein Linear-Gradient erlaubt**, allerdings sind auch **mehr Zwischenwerte möglich** sowie auch ein anderer Winkel für den Verlauf und Prozent-Positionen.
 Damit sind aber schon ziemlich viele wilde Kombinationen aus Bild- und Farb-Hintergrund möglich.
@@ -191,9 +209,9 @@ Damit sind aber schon ziemlich viele wilde Kombinationen aus Bild- und Farb-Hint
 
 - Übernommen werden die Änderungen mit **"OK"**. Wenn etwas Falsches eingegeben wurde kommt eine "rote Fehlermeldung" im Dialog und der Wert wird wieder auf den Standard-Wert gesetzt.
 
-Wenn **"Auf Standard-Hintergründe zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt für die Bildhintergründe.**
+Wenn **"Auf Standard-Hintergründe zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt für die Bildhintergründe.**
 
-Wenn **"Auf Standard-Farben zurücksetzen"** aktiviert ist werden mit **"OK" die Voreinstellungen wieder hergestellt für die Farbwerte.**
+Wenn **"Auf Standard-Farben zurücksetzen"** aktiviert ist werden mit **"OK" die Voreinstellungen wiederhergestellt für die Farbwerte.**
 
 *Alle Einstellungen gelten hier nur für alle Hintergründe und Farben der Metall-Themes.*
 
@@ -208,11 +226,11 @@ Wenn **"Auf Standard-Farben zurücksetzen"** aktiviert ist werden mit **"OK" die
   Als Farb-Hintergrund kann ein Linear-Gradient (auch mit mehr Zwischenwerten) eingestellt werden. 
   Beide Hintergrund-Felder gibt es jeweils für den Dunkel- und Hell-Modus.
 
-- Mit dem **Schalter "Hintergund immer aktiv"** auf "Ein" wird immer hinter jeden Abschnitt ein Bild- und Farbhintergrund gelegt, auch wenn in den Abschnitts-Einstellungen kein Hintergrund eingestellt ist.
+- Mit dem **Schalter "Hintergrund immer aktiv"** auf "Ein" wird immer hinter jeden Abschnitt ein Bild- und Farbhintergrund gelegt, auch wenn in den Abschnitts-Einstellungen kein Hintergrund eingestellt ist.
 
 Übernommen werden die Änderungen mit **"OK"**. Wenn etwas Falsches eingegeben wurde kommt eine "rote Fehlermeldung" im Dialog und der Wert wird wieder auf den Standard-Wert gesetzt.
 
-Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt in diesem Bereich.**
 
 ### Karten
 
@@ -222,23 +240,23 @@ Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Vorein
 - Weiterhin kann der **Karten-Radius für alle Karten** eingestellt werden. Das gilt für alle HA-Karten, Bubble-Karten, Mushroom-Karten und sonstige Custom-Karten. Das sorgt für ein einheitliches Kartendesign. Bubble-Karten haben normalerweise einen deutlich stärkeren Radius (28px).
 Wenn man das so möchte kann man alle anderen Karten auch darauf anpassen.
 
-- **Bedienelemente mit Karten-Hintergrund** bewirkt das auch die Bedienelemente (Cover-Control-Buttons, Bubble-Sub- Control-Buttons, Mushroom-Control-Buttons) den Karten-Style bekommen.
+- **Bedienelemente mit Karten-Hintergrund** bewirkt, dass auch die Bedienelemente (Cover-Control-Buttons, Bubble-Sub- Control-Buttons, Mushroom-Control-Buttons) den Karten-Style bekommen.
 
-Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt in diesem Bereich.**
 
 ### Seitenleiste
 
 Für die Seitenleiste (Sidebar) sind folgende Einstellmöglichkeiten vorhanden.
 
-- **Eigener Titel** im Kopf der Seiteleiste einstellen (Standard: Home Assistant). Es sind max. 20 Zeichen erlaubt.
+- **Eigener Titel** im Kopf der Seitenleiste einstellen (Standard: Home Assistant). Es sind max. 20 Zeichen erlaubt.
 
 - **Schriftgröße für Einträge** die nicht ausgewählt sind (Standard: 18px) und Schriftgröße für den ausgewählten Eintrag (Standard: 20px). Einstellbar von 14px - 24px.
 
 - **Schriftart** für die Einträge der Seitenleiste kann hier eingestellt werden (Standard: Theme-Standard). Die Schriftart kann nur geändert werden, wenn zuvor über die **Zusatzfunktion "Schriftarten verwalten"** eine neue Schriftart hinzugefügt wurde.
 
-- **Schriftfarbe für Einträge** die nicht ausgewählt sind im den Dunkel-Modus und Schriftfarbe für den ausgewählten Eintrag im Dunkel-Modus.
+- **Schriftfarbe für Einträge** die nicht ausgewählt sind im Dunkel-Modus und Schriftfarbe für den ausgewählten Eintrag im Dunkel-Modus.
 
-- Schriftfarbe für Einträge die nicht ausgewählt sind im den Hell-Modus und Schriftfarbe für den ausgewählten Eintrag im Hell-Modus.
+- Schriftfarbe für Einträge die nicht ausgewählt sind im Hell-Modus und Schriftfarbe für den ausgewählten Eintrag im Hell-Modus.
 
 - **Bild- und Farbhintergrund im Dunkel-Modus** (es gelten die gleichen Bedingungen wie bei den anderen Feldern zur Auswahl des Bild- und Farbhintergrundes)
 
@@ -246,25 +264,25 @@ Für die Seitenleiste (Sidebar) sind folgende Einstellmöglichkeiten vorhanden.
 
 - die ausgewählten Hintergründe werden automatisch auch für die Benachrichtigungen-Seite benutzt
 
-Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt in diesem Bereich.**
 
 ### Kopfleiste
 
 Für die Kopfleiste (Header-Toolbar) sind folgende Einstellmöglichkeiten vorhanden.
 
-- **Schriftgröße für Einträge** die nicht ausgewählt sind (Standard: 18px) und Schriftgröße für den ausgewählten Eintrag (Standard: 20px). Einstellbar von 14px - 24px.
+- **Schriftgröße für Einträge** die nicht ausgewählt sind (Standard: 18px) und Schriftgröße für den ausgewählten Eintrag (Standard: 18px). Einstellbar von 14px - 24px.
 
 - **Schriftart** für die Einträge der Kopfleiste kann hier eingestellt werden (Standard: Theme-Standard). Die Schriftart kann nur geändert werden, wenn zuvor über die **Zusatzfunktion "Schriftarten verwalten"** eine neue Schriftart hinzugefügt wurde.
 
-- **Schriftfarbe für Einträge** die nicht ausgewählt sind im den Dunkel-Modus und Schriftfarbe für den ausgewählten Eintrag im Dunkel-Modus.
+- **Schriftfarbe für Einträge** die nicht ausgewählt sind im Dunkel-Modus und Schriftfarbe für den ausgewählten Eintrag im Dunkel-Modus.
 
-- Schriftfarbe für Einträge die nicht ausgewählt sind im den Hell-Modus und Schriftfarbe für den ausgewählten Eintrag im Hell-Modus.
+- Schriftfarbe für Einträge die nicht ausgewählt sind im Hell-Modus und Schriftfarbe für den ausgewählten Eintrag im Hell-Modus.
 
 - **Bild- und Farbhintergrund im Dunkel-Modus** (es gelten die gleichen Bedingungen wie bei den anderen Feldern zur Auswahl des Bild- und Farbhintergrundes)
 
 - **Bild- und Farbhintergrund im Hell-Modus** (es gelten die gleichen Bedingungen wie bei den anderen Feldern zur Auswahl des Bild- und Farbhintergrundes)
 
-Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt in diesem Bereich.**
 
 ### Icons
 
@@ -272,22 +290,22 @@ Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Vorein
 
 - Die Größe kann zwischen 16 - 36px (Standard: 24px) gewählt werden. Bei Knopf-Karten wird nur die Minimal-Größe auf die eingestellte Icon-Größe verändert, da Knopf-Karten die Icon-Größe abhängig von der Größe der Karte dynamisch anpassen.
 
-- Der Schalter **"Icons mit Leuchtschein"** bewirkt das alle Icons mit dem Status "An" einen Leuchtschein (Glow) in der Zustand-Farbe bekommen z.B. eingeschaltete Lampen, Steckdosen, Schalter usw.
+- Der Schalter **"Icons mit Leuchtschein"** bewirkt, dass alle Icons mit dem Status "An" einen Leuchtschein (Glow) in der Zustand-Farbe bekommen z.B. eingeschaltete Lampen, Steckdosen, Schalter usw.
 
-- Die **Icon-Farbe** gilt nur im aus-/deaktiertem Zustand und kann für den Dunkel- und Hell-Modus getrennt eingestellt werden.
+- Die **Icon-Farbe** gilt nur im aus-/deaktiviertem Zustand und kann für den Dunkel- und Hell-Modus getrennt eingestellt werden.
 
-Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt in diesem Bereich.**
 
 ### Schrift - Arten
 
 Hier kann die **Schriftart** für den **Primärtext** (Namen, Beschriftungen, Statustexte usw.) und die **Überschriften** eingestellt werden (Standard: Theme-Standard). Die Schriftart kann nur geändert werden, wenn zuvor über die **Zusatzfunktion "Schriftarten verwalten"** eine neue Schriftart hinzugefügt wurde.
  
-Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt in diesem Bereich.**
 
 ### Schrift - Größen
 
 - Hier können **die global geltenden Schriftgrößen** eingestellt werden. Überall wo diese Standard-Schriftgrößen verwendet werden, wird die eingestellte Schriftgröße übernommen.
-Zulässig sind Werten zwischen 8 - 46px (**bei zu groß gewählten Größen kann es zu Darstellungsproblemen kommen**)
+Zulässig sind Werte zwischen 8 - 46px (**bei zu groß gewählten Größen kann es zu Darstellungsproblemen kommen**)
 
 Die Standards und Verwendungszweck sind: 
 - font-size-xs (Kleine Statusanzeigen, kurze Hinweise, kompakte Labels), font-size-s (Sekundärtexte, Untertitel, Zeitstempel, kleine Beschriftungen),
@@ -296,7 +314,7 @@ Die Standards und Verwendungszweck sind:
 - font-size-3xl (Große Überschriften, wichtige Messwerte), font-size-4xl (Sehr große Kennzahlen, Temperatur oder Energieverbrauch)
 - font-size-5xl (Besonders prominente Zahlen, z. B. auf einem Wandtablet)
 
-Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt in diesem Bereich.**
 
 ### Schrift - Farben
 
@@ -306,11 +324,11 @@ Der Bereich ist in die Farben für den Dunkel-Modus und den Hell-Modus unterteil
 - Einstellbar ist die Primär-Text-Farbe (z.B. Bezeichnungen), Sekundär-Text-Farbe (z.B. Statusmeldungen), Deaktiviert-Text-Farbe, Überschriften-Text-Farbe (z.B. Überschriften von Abschnitten)
 Der Bereich ist in 2 Gruppen unterteilt. Einmal die 4 einstellbaren Farben für den Dunkel-Modus und dann die 4 einstellbaren Farben für den Hell-Modus.
 
-Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wieder hergestellt in diesem Bereich.**
+Wenn **"Auf Standard zurücksetzen"** aktiviert ist werden **mit "OK" die Voreinstellungen wiederhergestellt in diesem Bereich.**
 
 ### Primär-Farben
 
-- Hier können die **Primär- und Aktenzfarbe** angepasst werden (für Dunkel- und Hell-Modus). Die Primärfarbe wird z.B. für Rahmen und Hintergründe bestimmter Bedienelemente verwendet. Die Aktenzfarbe wird z.B. für Bestimmte Schalter oder aktive Elemente. verwendet.
+- Hier können die **Primär- und Akzentfarbe** angepasst werden (für Dunkel- und Hell-Modus). Die Primärfarbe wird z.B. für Rahmen und Hintergründe bestimmter Bedienelemente verwendet. Die Akzentfarbe wird z.B. für bestimmte Schalter oder aktive Elemente verwendet.
 
 *Alle Einstellungen gelten hier nur für alle  Abschnitte der Metall-Themes.*
 
@@ -324,7 +342,7 @@ Alle Einstellungen sind die Gleichen wie im Awesome-Metall-Themes Bereich. Siehe
 
 ## Zusatzfunktionen
 
-Folgende Zusatzfunktionen sind ab v1.4.0 mit im Paket enthalten.
+Folgende Zusatzfunktionen sind im Paket enthalten. Die Design-Modus-Steuerung und HA-Entitäten-Namen wurden mit v1.4.0 eingeführt, die Schriftarten- und Hintergrundverwaltung mit v1.5.0.
 
 ### Design-Modus-Steuerung
 
@@ -336,13 +354,13 @@ Folgende Zusatzfunktionen sind ab v1.4.0 mit im Paket enthalten.
 
 ### HA-Entitäten-Namen
 
-- Mit diesem Zusatz kann die Namesgebung von Home Assistant wieder optional auf das Verhalten vor HA 2026.11.0 angepasst werden. "Opt-Out" heisst es wird nur den Entitätenname angezeigt und nicht der zusammengesetzte Name wie es HA seit 2026.11.0 eingeführt hat.
+- Mit diesem Zusatz kann die Namensgebung von Home Assistant wieder optional auf das Verhalten vor HA 2026.11.0 angepasst werden. "Opt-Out" heisst es wird nur den Entitätenname angezeigt und nicht der zusammengesetzte Name wie es HA seit 2026.11.0 eingeführt hat.
 
 - Dieser Zusatz kann aber auch per Schalter deaktiviert werden, wenn "HA-Entitäten-Namen aktivieren" deaktiviert wird.
 
 - Der Zusatz wurde nach dem gleichen Prinzip wie der HA-No-Device-Präfix (https://github.com/tcrgit/ha-no-device-prefix) umgesetzt. 
 
-- Voreingestellt ist diese Funktion aktiviert und nach dem alten Names-Schema vor HA 2026.11.0
+- Voreingestellt ist diese Funktion aktiviert und nach dem alten Namensschema vor HA 2026.11.0
 
 ### Schriftarten verwalten
 
@@ -350,7 +368,7 @@ Hier können neue **Schriftarten zur Nutzung im Theme** hinzugefügt oder auch w
 
 Zum hinzufügen einer neuen Schriftart "Aktion" auf "Hinzufügen" lassen und "OK" drücken. Dann öffnet sich ein Auswahldialog in dem die gewünschte Schriftart per Drag & Drop oder per Datei-Dialog ausgewählt werden kann (**Unterstützte Schriftformate: WOFF2, WOFF, TTF und OTF**).
 
-Mit bestätigen von "OK" wird die Schriftart hinzugefügt und der Auswahldialog öffnet sich erneut (es kann leider immer nur eine Schriftart auf einmal hinzugefügt werden). Wenn keine weitere Schriftart hinzugefügt werden soll, den Dialog über das "Schliessen" Symbol beenden.
+Mit bestätigen von "OK" wird die Schriftart hinzugefügt und der Auswahldialog öffnet sich erneut (es kann leider immer nur eine Schriftart auf einmal hinzugefügt werden). Wenn keine weitere Schriftart hinzugefügt werden soll, den Dialog über das "Schließen" Symbol beenden.
 
 Wenn eine Schriftart gelöscht werden soll im Auswahlfeld die Schriftart auswählen und Aktion auf "Löschen" umstellen und mit "OK" bestätigen. Es kommt dann noch ein Bestätigungsdialog ob man wirklich die Schriftart löschen will. "OK" oder "Abbrechen" ist möglich.
 
@@ -360,7 +378,7 @@ Hier können neue **Hintergründe zur Nutzung im Theme** hinzugefügt oder auch 
 
 Zum hinzufügen eines neuen Hintergrundes "Aktion" auf "Hinzufügen" lassen und "OK" drücken. Dann öffnet sich ein Auswahldialog in dem der gewünschte Hintergrund per Drag & Drop oder per Datei-Dialog ausgewählt werden kann (**Unterstützte Bildformate: JPEG, PNG, WebP, GIF, BMP und AVIF**).
 
-Mit bestätigen von "OK" wird der Hintergrund hinzugefügt und der Auswahldialog öffnet sich erneut (es kann leider immer nur ein Hintergrund auf einmal hinzugefügt werden). Wenn kein weiterer Hintergrund hinzugefügt werden soll, den Dialog über das "Schliessen" Symbol beenden.
+Mit bestätigen von "OK" wird der Hintergrund hinzugefügt und der Auswahldialog öffnet sich erneut (es kann leider immer nur ein Hintergrund auf einmal hinzugefügt werden). Wenn kein weiterer Hintergrund hinzugefügt werden soll, den Dialog über das "Schließen" Symbol beenden.
 
 Wenn ein Hintergrund gelöscht werden soll im Auswahlfeld den Hintergrund auswählen und Aktion auf "Löschen" umstellen und mit "OK" bestätigen. Es kommt dann noch ein Bestätigungsdialog ob man wirklich den Hintergrund löschen will. "OK" oder "Abbrechen" ist möglich.
 
@@ -371,30 +389,72 @@ Die Hintergründe die mit der Integration ausgeliefert werden können hier nicht
 
 ## Support
 
-- Wenn dir meine Arbeit gefällt, hinterlasse einen ⭐ auf Github in meinem Repository.
-- Wenn du ein Problem findest oder einen Verbesserungsvorschlag hast, öffne eine Issue im Github Repository.
+- Wenn dir meine Arbeit gefällt, hinterlasse einen ⭐ auf GitHub in meinem Repository.
+- Wenn du ein Problem findest oder einen Verbesserungsvorschlag hast, öffne eine Issue im GitHub Repository.
 
 
 ## Änderungen
+
+### v2.0.0
+
+Grundlegende Änderung der Render-Achitektur:
+
+Mit diesem Release ist es gelungen, nicht nur eine **massive Beschleunigung des Dashboard-Aufbaus** zu realisieren, sondern auch die **visuelle Qualität der Darstellung** stark zu verbessern, **ohne Abstriche beim Design** machen zu müssen.
+
+Dieses Release kommt mit einem eigenen Frontend-Patch, der es ermöglicht, ganz ohne UIX auszukommen und trotzdem das gesamte Design-Konzept zu erhalten.
+
+Alternativ kann UIX auch weiterhin für das Theme-Design genutzt werden, wenn der Patch deaktiviert wird in den Integrationseinstellungen (nicht empfehlenswert, da es den Verlust der größten Performancegewinne und der visuellen Qualität bedeutet).
+
+Wenn der Patch aktiv ist, kann UIX auch weiterhin dazu genutzt werden, individuelle Anpassungen bei einzelnen Karten vorzunehmen. Beides funktioniert auch zusammen.
+
+Hier nun die Verbesserungen im Einzelnen:
+
+**Performance – nahezu native Geschwindigkeit**
+- Deutlich reduzierte Renderzeiten.
+- 56,8 % weniger durchschnittliche Renderzeit gegenüber ATC v1.5 mit UIX (im normalisierten Benchmark).
+- Im Benchmark durchschnittlich nur 13,42 % zusätzliche Renderzeit gegenüber HA-Native.
+- Spürbar flüssigere Bedienung, insbesondere auf älteren Mobilgeräten.
+
+**Visuelle Qualität – korrektes Design ab dem ersten Rendering**
+- Kein störendes Aufblitzen.
+- Keine sichtbaren nachträglichen Änderungen von Farben, Schriften und Icongrößen.
+- Ruhigerer Dashboard-Aufbau und flüssigere Dashboard-Wechsel.
+- Vollständiger Erhalt der bisherigen Theme-Designs.
+
+Und besonders wichtig: Das wurde nicht durch eine Reduzierung der grafischen Effekte erreicht, sondern durch eine grundlegend neue Renderarchitektur.
+
+**Das Design bleibt. Die Wartezeit verschwindet.**
+
+Ursprünglich war nur eine Optimierung des UIX-Rendering geplant, was aber nicht den gewünschten Erfolg brachte. Diese Optimierungen sind aber für das UIX-Rendering enthalten, weshalb auch die Benchmarks der v2.0 im UIX-Modus besser ausfallen.
+
+Das alles wurde mit einem eigens entwickelten Benchmark in Zahlen belegt:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/ATC-v2.0-Render-Benchmark-DE.png" alt="ATC-v2.0-Render-Benchmark-DE.png" width="96%" />
+</p>
+
+*Messgrundlage: 4 Geräte, 8 Benchmark-Profile, 1.280 reguläre Einzelmessungen vor der Bereinigung; HA-Native = 100 %.*
+
+**Nach der Erstinstallation von Version 2.0 oder dem Update von einer älteren Version auf v2.0 ist ein Neustart erforderlich. Anschließend ist ein "Browser-Refresh" und in der Companion-App ein "Frontend-Cache zurücksetzen" notwendig!**
 
 ### v1.5.0
 
 Neue Funktionen und Bugfixes:
 
 - **neu** als **Zusatzfunktion: Schriftarten verwalten** ist es möglich eigene Schriftarten für die Nutzung im Theme hinzuzufügen oder auch wieder zu löschen (**Unterstützte Schriftformate: WOFF2, WOFF, TTF und OTF**).
-  Die hinzugefügten Schriftarten können dann in einigen Bereiche genutzt werden (Standard: Theme-Standard)
+  Die hinzugefügten Schriftarten können dann in einigen Bereichen genutzt werden (Standard: Theme-Standard)
 
 - **neu** ist der Bereich "**Schrift - Arten**" in beiden Theme-Bereichen getrennt. Hier kann die **Primärtext-Schriftart** (Namen, Beschriftungen, Statustexte usw.) und die **Überschriften-Schriftart** eingestellt werden.
-  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunktion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
 
 - **neu** im Bereich **Seitenleiste** kann jetzt auch eine **eigene Schriftart** eingestellt werden (unabhängig von den Einstellungen unter "Schrift - Arten").
-  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunktion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
   
 - **neu** im Bereich **Kopfleiste** kann jetzt auch eine **eigene Schriftart** eingestellt werden (unabhängig von den Einstellungen unter "Schrift - Arten").
-  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunkion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
+  Eine andere Schriftart kann nur gewählt werden, wenn vorher über die Zusatzfunktion: "Schriftarten verwalten" eine neue Schriftart hinzugefügt wurde.
 
 - **neu** als **Zusatzfunktion: Hintergründe verwalten** ist es möglich eigene Hintergründe für die Nutzung im Theme hinzuzufügen oder auch wieder zu löschen (**Unterstützte Bildformate: JPEG, PNG, WebP, GIF, BMP und AVIF**).
-  Ein manuelles kopieren von eigenen Hintergründen ist damit nicht mehr nötig. Die Hintergründe die mit der Integration ausgeliefert werden können hier nicht gelöscht werden.
+  Ein manuelles Kopieren von eigenen Hintergründen ist damit nicht mehr nötig. Die Hintergründe die mit der Integration ausgeliefert werden können hier nicht gelöscht werden.
 
 - Bugfix: manche Dialoge konnten unbeabsichtigt transparent werden.
 
@@ -403,16 +463,16 @@ Neue Funktionen und Bugfixes:
 Reines Bugfix-Release:
 
 - die aktivierte Zusatzfunktion "HA-Entitäten-Namen" konnte erhebliche Performanceprobleme verursachen, insbesondere auf größeren Installationen durch unnötige Aktualisierungen.
-  Ein besonderer Dank geht an "poolebd" für die Analyse und Melden dieses Problems auf Github und auch einer passenden Lösung dazu !
+  Ein besonderer Dank geht an "poolebd" für die Analyse und Melden dieses Problems auf GitHub und auch einer passenden Lösung dazu !
   
-- Fehler bei der Darstellung des bubble-card-seperators auf Firefox Browsern behoben
+- Fehler bei der Darstellung des bubble-card-separators auf Firefox Browsern behoben
  
 
 ### v1.4.0
 
 Einige inhaltliche Veränderungen und zusätzliche Möglichkeiten:
 
-- die 4 Flat-Themes entfallen, da jetzt das Karten-Design über die Integrations-Einstellungen festgelegt werden kann (unter anderm auch das FLAT-Design).
+- die 4 Flat-Themes entfallen, da jetzt das Karten-Design über die Integrations-Einstellungen festgelegt werden kann (unter anderem auch das FLAT-Design).
 
 - die Auswahl-Bereiche in den Theme-Bereichen entfallen ebenfalls, da jetzt die Auswahl im Hauptmenü für alle verbliebenen Themes erfolgt
 
@@ -422,7 +482,7 @@ Einige inhaltliche Veränderungen und zusätzliche Möglichkeiten:
 - **neu** als **Zusatzfunktion: Design-Modus-Steuerung** ist es jetzt per Automation möglich den Hell- oder Dunkel-Modus zu steuern vom Theme oder auch optional ein anderes Theme einzustellen per Automation (z.B. bei Sonnenaufgang in den Hell-Modus zu wechseln und bei Sonnenuntergang wieder zum Dunkel-Modus)
    Es wird eine Aktion dafür hinterlegt: Als Aktion "Awesome Theme Collection: Design-Modus und Theme einstellen" auswählen und entsprechend konfigurieren. Die Funktion kann in den Integrations-Einstellungen auch deaktiviert werden. Voreingestellt ist diese Funktion aktiviert.
  
-- **neu** als **Zusatzfunktion: HA-Entitäten-Namen** ist es möglich die Namesgebung von Home Assistant wieder optional auf das Verhalten vor HA 2026.11.0 anzupassen. Die Funktion kann in den Integrations-Einstellungen auch deaktiviert werden. Voreingestellt ist diese Funktion aktiviert und nach dem alten Names-Schema vor HA 2026.11.0.
+- **neu** als **Zusatzfunktion: HA-Entitäten-Namen** ist es möglich die Namensgebung von Home Assistant wieder optional auf das Verhalten vor HA 2026.11.0 anzupassen. Die Funktion kann in den Integrations-Einstellungen auch deaktiviert werden. Voreingestellt ist diese Funktion aktiviert und nach dem alten Namensschema vor HA 2026.11.0.
   
 - "Icons mit Leuchtschein" funktioniert jetzt auch mit Bubble-Cards und Mushroom-Cards wie es soll 
 
@@ -431,9 +491,9 @@ Einige inhaltliche Veränderungen und zusätzliche Möglichkeiten:
 Weitere neue persönliche Einstellmöglichkeiten sind dazu gekommen:
 
 - Im Bereich "Abschnitte" kann ein Bild- und Farbhintergrund (Linear-Gradient) für die Abschnitte festgelegt werden. Getrennt für den Dunkel- und Hell-Modus.
-   Der Schalter "Hintergrund immer aktiv" bewirkt das immer ein Hintergrund hinter jeden Abschnitt gelegt wird, auch wenn in den Einstellungen des Abschnitts kein Hintergrund ausgewählt ist.
+   Der Schalter "Hintergrund immer aktiv" bewirkt, dass immer ein Hintergrund hinter jeden Abschnitt gelegt wird, auch wenn in den Einstellungen des Abschnitts kein Hintergrund ausgewählt ist.
    
- - Im neuen Bereich "Karten" wird jetzt der global geltene Karten-Radius eingestellt (alle HA-Karten, Bubble-Karten, Mushroom-Karten und sonstige Custom-Karten). Aussdem gibt es einen neuen Schalter "Bedienelemente mit Kartenhintergrund" der wie der Name schon sagt den Kartenhintergrund auch hinter die Bedienelemente legt (z.B. Cover-Controls, Bubble-Sub-Buttons, Mushroom-Control-Buttons)
+ - Im neuen Bereich "Karten" wird jetzt der global geltende Karten-Radius eingestellt (alle HA-Karten, Bubble-Karten, Mushroom-Karten und sonstige Custom-Karten). Außerdem gibt es einen neuen Schalter "Bedienelemente mit Kartenhintergrund" der wie der Name schon sagt den Kartenhintergrund auch hinter die Bedienelemente legt (z.B. Cover-Controls, Bubble-Sub-Buttons, Mushroom-Control-Buttons)
  
 - Im neuen Bereich "Seitenleiste" (Sidebar) können folgende Einstellungen gemacht werden. 
    1. Eigenen Titel im Kopf festlegen (anstatt "Home Assistant"). 
@@ -448,7 +508,7 @@ Weitere neue persönliche Einstellmöglichkeiten sind dazu gekommen:
 
 - die ausgewählten Seitenleiste-Hintergründe werden automatisch auch für die Benachrichtigungen-Seite benutzt
 
-- Im Bereich Icons gibt es einen neuen Schalter "Icons mit Leuchtschein" der bewirkt das Icons mit Status "An" einen Leuchtschein in Zustandsfarbe bekommen z.B. eingeschaltete Lampen, Steckdosen, Schalter usw.
+- Im Bereich Icons gibt es einen neuen Schalter "Icons mit Leuchtschein" der bewirkt, dass Icons mit Status "An" einen Leuchtschein in Zustandsfarbe bekommen z.B. eingeschaltete Lampen, Steckdosen, Schalter usw.
 
 ### v1.2.0
 
@@ -529,15 +589,18 @@ Die persönlichen Einstellmöglichkeiten wurden nochmal deutlich erweitert:
 
 # Awesome Theme Collection
 
-This is a collection of 4 UIX themes featuring 8 different card designs and matching backgrounds for Home Assistant. The themes style (almost) all standard HA cards, custom cards, bubble cards and mushroom cards with a consistent look.
+This is a collection of 4 themes featuring 8 different card designs and matching backgrounds for Home Assistant. The themes style (almost) all standard HA cards, custom cards, bubble cards and mushroom cards with a consistent look.
 
 In addition, all pages (settings, profiles, etc.), dialogue boxes, bubble card pop-ups, sections, the sidebar and the header toolbar will be given an image background.
+
+Starting with version 2.0, a dedicated front-end patch is included that allows rendering to take place entirely without UIX. This results in **a massive improvement in rendering speed and visual quality**.
 
 The themes use the same color scheme but differ in terms of card styling—with or without shadows—and the choice of background.
 
 In addition, you can make many further adjustments in the integration settings to customize the themes even more to your personal taste.
 
 [Installation](#installation-instructions) · [Settings](#settings) · [Changes](#changes)
+
 ## Included Themes
 
 - Awesome-Metal-Shadows-UIX
@@ -570,7 +633,7 @@ In addition, you can make many further adjustments in the integration settings t
 
 ## Included Card Designs
 
-- Standard, Standard-Invers
+- Standard, Standard Inverse
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Standard_dark.jpg" alt="Design_Standard_dark" width="24%" />
@@ -588,7 +651,7 @@ In addition, you can make many further adjustments in the integration settings t
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Soft3D_light.jpg" alt="Design_Soft3D_light" width="24%" />
 </p>
 
-- Diagonal, Diagonal-Invers
+- Diagonal, Diagonal Inverse
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Diagonal_dark.jpg" alt="Design_Diagonal_dark" width="24%" />
@@ -597,7 +660,7 @@ In addition, you can make many further adjustments in the integration settings t
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Diagonal_Invers_light.jpg" alt="Design_Diagonal_Invers_light" width="24%" />
 </p>
 
-- Radial, Radial-Invers
+- Radial, Radial Inverse
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/Design_Radial_dark.jpg" alt="Design_Radial_dark" width="24%" />
@@ -609,8 +672,7 @@ In addition, you can make many further adjustments in the integration settings t
 
 To use them, the themes must be loaded when Home Assistant starts (see [installation instructions](#installation-instructions)).
 
-As the themes make extensive use of the UIX extension, the UIX extension must be installed to achieve the intended look (see installation instructions).
-It will work without UIX, but will then simply look like a standard HA theme with a different color scheme. The themes are aimed at anyone who doesn’t want to style everything manually but still wants an attractive, consistent look.
+Since version 2.0, UIX is no longer required to achieve the intended look. The integrated ATC frontend patch handles styling by default. Alternatively, UIX can still be used for theme rendering. The existing theme names ending in `-UIX` remain unchanged. The themes are aimed at anyone who doesn’t want to style everything manually but still wants an attractive, consistent look.
 
 Special thanks go to Piranha1605 for his HATG (https://github.com/Piranha1605/ha-theme-generator) and Lint-Free-Technology for the UIX extension (https://github.com/Lint-Free-Technology/uix).
 Without them, this collection of themes would never become reality.
@@ -620,6 +682,8 @@ Without them, this collection of themes would never become reality.
 ## Installation instructions
 
 Please follow the steps below carefully to ensure everything works smoothly!
+
+**Requirement:** Home Assistant 2025.8.0 or later (according to HACS metadata).
 
 ### 1. Home Assistant configuration
 
@@ -631,7 +695,9 @@ To ensure Home Assistant can use the installed themes, add the following to your
 
 - After changing `configuration.yaml`, restart Home Assistant.
 
-### 2. Install the UIX extension
+### 2. Install the UIX extension (optional)
+
+As of v2.0, UIX is no longer required to achieve the intended styling. If you want to use the ATC frontend patch and do not need UIX for custom styling, skip this step.
 
 - If the UIX extension is already installed and the UIX settings have been configured under ‘Experimental settings’, please skip to step 3.
 
@@ -639,13 +705,12 @@ To ensure Home Assistant can use the installed themes, add the following to your
 
 - Open Integration and then click on the ‘cog’ (Configure).
 
-- Select `Experimental settings` and tick `Always patch ha-card` and `Style frame panels loaded as iframe` (this is necessary to ensure that all parts of the theme work as they should)
-
+- Select `Experimental settings` and tick `Always patch ha-card` and `Style frame panels loaded as iframe` (required for the alternative UIX theme rendering mode).
 
 ### 3. Installing the Awesome Theme Collection
 
 <p>
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=lSi0270&amp;repository=awesome-theme-collection&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Repository in Home Assistant öffnen" height="32"></a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=lSi0270&amp;repository=awesome-theme-collection&amp;category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open repository in Home Assistant" height="32"></a>
 </p>
 or
 
@@ -656,6 +721,8 @@ or
 
 The integration automatically creates the necessary directories for the themes (`/config/themes/`) and for the wallpapers (`/config/www/wallpaper/`).
 
+**After installing version 2.0 for the first time or upgrading from an earlier version to v2.0, a restart is required. Afterward, you must refresh your browser and "reset the frontend cache" in the Companion app!**
+
 ### 4. Have fun
 
 I certainly hope that some of you will enjoy it as much as I do.
@@ -665,9 +732,10 @@ I certainly hope that some of you will enjoy it as much as I do.
 
 ## Settings
 
-Various changes can be made in the integration settings. There are 3 sub-menus.
+Various changes can be made in the integration settings. There are five submenus.
 
 - Selection
+- Rendering
 - Awesome Metal Themes
 - Awesome Leather Themes
 - Additional Features
@@ -681,6 +749,17 @@ Selecting an option opens the corresponding dialog box.
 - Themes are re-enabled after activation; this means they are not completely deleted when deactivated and remain available at any time in the integration settings (as long as the integration is not uninstalled).
 
 - If both themes from a theme category are deactivated, the corresponding menu item is also deactivated (Awesome Metal Themes or Awesome Leather Themes).
+
+## Rendering
+
+**"Enable ATC Frontend Patch" is selected by default**. This ensures that the new frontend patch is used for rendering. If there are any changes to the HA frontend architecture, adjustments to the patch may be necessary. In that case, UIX rendering is available as an alternative, provided UIX is installed and configured as described in step 2.
+
+The frontend patch implements all necessary design adjustments before the dashboard cards are first displayed. This not only **significantly speeds up the rendering process** but also **prevents visual artifacts** that result from retroactively adjusting the design.
+Its use is therefore strongly recommended.
+
+**Home Assistant must be restarted after changes to the rendering method!**
+
+On frontend startup and reconnection, ATC checks whether the rendering mode or loaded patch version differs from the current one. If necessary, a notification prompts you to reload the frontend.
 
 ## Awesome Metal Themes
 
@@ -742,7 +821,7 @@ Since the card design can now be set here, all 4 Flat Design themes are no longe
 - Additionally, you can set the **card radius for all cards**. This applies to all HA cards, Bubble cards, Mushroom cards, and other custom cards. This ensures a consistent card design. Bubble cards typically have a significantly larger radius (28px).
 If desired, you can adjust all other cards to match this setting.
 
-- **Controls with Map Background** ensures that the controls (Cover Control buttons, Bubble Sub-Control buttons, Mushroom Control buttons) also adopt the map style.
+- **Control buttons with card background** ensures that the controls (Cover Control buttons, Bubble Sub-Control buttons, Mushroom Control buttons) also adopt the card style.
 
 If **"Reset to Default"** is enabled, **clicking "OK" will restore the default settings in this section.**
 
@@ -754,7 +833,7 @@ The following settings are available for the sidebar.
 
 - **Item font size** for not selected items (default: 18px) and Selected item font size (default: 20px). Adjustable from 14px to 24px.
 
-- **Font-family** for the sidebar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" add-on**.
+- **Font-family** for the sidebar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" feature**.
 
 - **Item text color** for not selected items in dark mode and Selected item text color for the selected item in dark mode.
 
@@ -772,9 +851,9 @@ If **"Reset to default"** is enabled, **clicking "OK" will restore the default s
 
 The following settings are available for the header toolbar.
 
-- **Item font size** for not selected items (default: 18px) and Selected item font size (default: 20px). Adjustable from 14px to 24px.
+- **Item font size** for not selected items (default: 18px) and Selected item font size (default: 18px). Adjustable from 14px to 24px.
 
-- **Font-family** for the header toolbar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" add-on**.
+- **Font-family** for the header toolbar entries can be set here (default: theme default). The font-family can only be changed if a new font has been added using the **"Manage fonts" feature**.
 
 - **Item text color** for not selected items in dark mode and Selected item text color for the selected item in dark mode.
 
@@ -794,7 +873,7 @@ If **"Reset to default"** is enabled, **clicking "OK" will restore the default s
 
 - The **"Icons with a glow"** toggle causes all icons with the "On" status to have a glow in the status color, e.g. switched-on lamps, sockets, switches, etc.
 
-- The icon color only applies when the feature is disabled and can be set separately for dark and light modes.
+- The icon color only applies to icons in the off or disabled state and can be set separately for dark and light modes.
 
 If **"Reset to default"** is enabled, **clicking "OK" will restore the default settings in this section.**
 
@@ -811,7 +890,7 @@ Values between 8 and 46px are permitted (**selecting sizes that are too large ma
 
 The standards and their intended uses are:
 - font-size-xs (small status indicators, brief notes, compact labels), font-size-s (secondary text, subtitles, timestamps, small captions),
-- font-size-m (normal text, standard labels, entity names), font-size-l (emphasised text, important status information, map headings)
+- font-size-m (normal text, standard labels, entity names), font-size-l (emphasised text, important status information, card headings)
 - font-size-xl (larger headings, section titles), font-size-2xl (main headings, prominent values)
 - font-size-3xl (large headings, important measured values), font-size-4xl (very large key figures, temperature or energy consumption)
 - font-size-5xl (particularly prominent numbers, e.g. on a wall-mounted display)
@@ -845,7 +924,7 @@ All settings are the same as in the Awesome Metal Themes section. See [**Awesome
 
 ## Additional Features
 
-The following additional features are included in the package starting with v1.4.0.
+The following additional features are included. Design Mode Control and HA Entity Names were introduced in v1.4.0, and font and background management in v1.5.0.
 
 ### Design Mode Control
 
@@ -857,11 +936,11 @@ The following additional features are included in the package starting with v1.4
 
 ### HA entity names
 
-- With this add-on, Home Assistant’s naming convention can optionally be reverted to the behavior prior to HA 2026.11.0. “Opt-out” means that only the entity name is displayed, rather than the compound name that HA introduced starting with version 2026.11.0.
+- With this feature, Home Assistant’s naming convention can optionally be reverted to the behavior prior to HA 2026.11.0. “Opt-out” means that only the entity name is displayed, rather than the compound name that HA introduced starting with version 2026.11.0.
 
-- However, this add-on can also be disabled via a toggle if “Enable HA Entity Names” is turned off.
+- However, this feature can also be disabled via a toggle if “Enable HA Entity Names” is turned off.
 
-- The add-on was implemented using the same principle as the HA No-Device prefix (https://github.com/tcrgit/ha-no-device-prefix).
+- The feature was implemented using the same principle as the HA No-Device prefix (https://github.com/tcrgit/ha-no-device-prefix).
 
 - This feature is enabled by default
 
@@ -897,6 +976,48 @@ The backgrounds included with the integration cannot be deleted here.
 
 
 ## Changes
+
+### v2.0.0
+
+Fundamental change to the rendering architecture:
+
+With this release, we have not only achieved a **massive improvement in dashboard rendering speed** but also significantly **improved the visual quality** of the rendering without compromising the design.
+
+This release comes with its own frontend patch, which makes it possible to run entirely without UIX while retaining the complete design concept.
+
+Alternatively, UIX can still be used for theme styling by disabling the patch in the integration settings (not recommended, as it results in a loss of the greatest performance gains and visual quality).
+
+When the patch is active, UIX can still be used to customize individual cards. Both can work together.
+
+Here are the improvements in detail:
+
+**Performance – near-native speed**
+- Significantly reduced rendering times.
+- 56.8% reduction in average rendering time compared to ATC v1.5 with UIX (in the normalized benchmark).
+- In the benchmark, only 13.42% additional rendering time on average compared to HA-Native.
+- Noticeably smoother operation, especially on older mobile devices.
+
+**Visual quality – correct design from the very first render**
+- No distracting flashes.
+- No visible subsequent changes to colors, fonts or icon sizes.
+- Smoother dashboard rendering and transitions between dashboards.
+- Full preservation of the existing theme designs.
+
+And most importantly: This was not achieved by reducing the graphical effects, but through a fundamentally new rendering architecture.
+
+**The design stays. The wait disappears.**
+
+Originally, the plan was simply to optimize UIX rendering, but that did not yield the desired results. However, these optimizations are included for UIX rendering, which is why the v2.0 benchmarks perform better in UIX mode.
+
+All of this is backed up by measurements from a specially developed benchmark:
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/lSi0270/Awesome-Theme-Collection/main/screenshots/ATC-v2.0-Render-Benchmark-EN.png" alt="ATC-v2.0-Render-Benchmark-EN.png" width="96%" />
+</p>
+
+*Benchmark basis: 4 devices, 8 benchmark profiles, 1,280 regular individual measurements before trimming; HA-Native = 100%.*
+
+**After installing version 2.0 for the first time or upgrading from an earlier version to v2.0, a restart is required. Afterward, you must refresh your browser and “reset the frontend cache” in the Companion app!**
 
 ### v1.5.0
 
@@ -1018,6 +1139,8 @@ The range of personalisation options has been significantly expanded once again:
 - state-active-color (light) corrected
 
 ### v1.0.4
+
+- Theme selection in the integration settings
 
 - no more error messages in the log after a restart
 
