@@ -20,7 +20,8 @@
           "areas": "Auswahl",
           "metal": "Awesome-Metall-Themes",
           "leather": "Awesome-Leder-Themes",
-          "extras": "Zusatzfunktionen"
+          "extras": "Zusatzfunktionen",
+          "rendering": "Rendering"
         }
       },
       "areas": {
@@ -502,6 +503,21 @@
         "menu_options": {
           "confirm_delete_wallpaper": "OK",
           "cancel_delete_wallpaper": "Abbrechen"
+        }
+      },
+      "rendering": {
+        "title": "Rendering",
+        "description": "Ein: ATC-Patch. Aus: klassischer UIX-Modus.\n\nWichtig: Nach dem Speichern Home Assistant neu starten und das Frontend vollständig neu laden. Bis dahin kann die Darstellung unvollständig sein.",
+        "data": {
+          "feature_frontend_patch": "ATC Frontend-Patch aktivieren"
+        }
+      },
+      "rendering_restart": {
+        "title": "Neustart erforderlich",
+        "description": "Der Rendering-Modus wurde gespeichert. Damit die Änderungen wirksam werden, muss Home Assistant neu gestartet werden.",
+        "menu_options": {
+          "rendering_restart_now": "Neu starten",
+          "rendering_restart_later": "Später"
         }
       }
     },

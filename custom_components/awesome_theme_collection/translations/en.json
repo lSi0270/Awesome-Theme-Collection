@@ -20,7 +20,8 @@
           "areas": "Selection",
           "metal": "Awesome-Metal-Themes",
           "leather": "Awesome-Leather-Themes",
-          "extras": "Additional features"
+          "extras": "Additional features",
+          "rendering": "Rendering"
         }
       },
       "areas": {
@@ -502,6 +503,21 @@
         "menu_options": {
           "confirm_delete_wallpaper": "OK",
           "cancel_delete_wallpaper": "Cancel"
+        }
+      },
+      "rendering": {
+        "title": "Rendering",
+        "description": "On: ATC patch. Off: classic UIX mode.\n\nImportant: After saving, restart Home Assistant and fully reload the frontend. Styling may be incomplete until then.",
+        "data": {
+          "feature_frontend_patch": "Enable ATC frontend patch"
+        }
+      },
+      "rendering_restart": {
+        "title": "Restart required",
+        "description": "The rendering mode has been saved. Restart Home Assistant to apply the changes.",
+        "menu_options": {
+          "rendering_restart_now": "Restart now",
+          "rendering_restart_later": "Later"
         }
       }
     },
