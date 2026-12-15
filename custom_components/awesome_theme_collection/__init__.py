@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from functools import lru_cache
 import json
 import logging
 import re
@@ -887,7 +888,7 @@ def _validate_sources(
         )
 
     for filename in THEMES.values():
-        source = themes_source / filename
+        source = themes_source / (filename.replace("-UIX.yaml", ".yaml") if themes_source.name == "patch" else filename)
 
         if not source.is_file():
             raise FileNotFoundError(
@@ -908,6 +909,40 @@ def _validate_sources(
         raise FileNotFoundError(
             f"Transparentes Wallpaper fehlt: {transparent_source}"
         )
+
+
+def _specialize_uix(content: str, values: dict[str, Any], group: str, card_design: str) -> str:
+    """Resolve ATC's static style queries after all template markers are rendered."""
+    switches = {
+        "icons-glow": values[f"icons_glow_{group}"],
+        "control-set-background": values[f"control_set_background_{group}"],
+        "section-background-always": values[f"section_background_always_set_{group}"],
+    }
+    # These template blocks use a consistent indentation and standalone closing braces.
+    # Restrict processing to the two UIX literal blocks that contain ATC queries.
+    def specialize_block(match: re.Match) -> str:
+        block = match.group(0)
+        query = re.compile(r"(?m)^([ ]*)@container style\(--([\w-]+): (On|Off)\) \{\n([\s\S]*?)^\1\}\n")
+        def resolve(m: re.Match) -> str:
+            if m[2] not in switches:
+                return m[0]
+            if switches[m[2]] != m[3]:
+                return ""
+            return re.sub(r"(?m)^" + m[1] + r"  ", m[1], m[4])
+        block = query.sub(resolve, block)
+        if switches["icons-glow"] == "Off":
+            block = re.sub(r"(?m)^      /\* Mushroom: kartenspezifische Glow-Freigabe\. \*/[\s\S]*?(?=^      /\* HATG:UIX:eigene-bubble-controls:START)", "", block)
+        if card_design != "SOFT 3D":
+            block = re.sub(r"(?m)^      /\* ATC Soft 3D:[\s\S]*?(?=^      :host\(\[class\*=)", "", block)
+        # Remove empty CSS rules left by disabled nested glow queries.
+        block = re.sub(r"(?m)^      [^\n{},]+(?:,\n      [^\n{},]+)* \{\n      \}\n", "", block)
+        # Drop literal shadow paths that contain only whitespace or comments.
+        path = re.compile(r'(?m)^    "[^"\n]+": \|\n(?:^      [^\n]*\n|^\n)*')
+        def remove_empty(m: re.Match) -> str:
+            css = m[0].split("\n", 1)[1]
+            return m[0] if re.sub(r"/\*[\s\S]*?\*/", "", css).strip() else ""
+        return path.sub(remove_empty, block)
+    return re.sub(r"(?m)^  uix-(?:card|view)-yaml: \|\n(?:^    [^\n]*\n|^\n)*", specialize_block, content)
 
 
 def _render_theme(
@@ -1181,7 +1216,16 @@ def _render_theme(
             if count > 4:
                 raise ValueError(f"Der Marker {marker} kommt zu oft in {source.name} vor.")
 
-    return content
+    if source.parent.name == "patch":
+        title = json.dumps(json.dumps(values[f"sidebar_title_{group}"], ensure_ascii=False), ensure_ascii=False)
+        content = re.sub(r"(?m)^      atc-sidebar-title:.*$", lambda _: "      atc-sidebar-title: " + title, content)
+        return content
+    return _specialize_uix(content, values, group, card_design)
+
+
+@lru_cache(maxsize=32)
+def _render_cached(source: Path, source_hash: str, group: str, serialized: str) -> str:
+    return _render_theme(source, json.loads(serialized), group)
 
 
 def _write_content_atomic(target: Path, content: str) -> None:
@@ -1206,7 +1250,7 @@ def _sync_file(
     content: str | None = None,
 ) -> bool:
     """Install, update or safely remove an integration-managed file."""
-    filename = source.name
+    filename = target.name
     previous_hash = managed.get(filename)
 
     if target.is_dir():
@@ -1375,6 +1419,8 @@ def _sync_assets(
 ) -> bool:
     """Synchronize enabled theme groups and their wallpapers."""
     _validate_sources(themes_source, wallpaper_source)
+    if options.get("feature_frontend_patch", True):
+        _validate_sources(themes_source / "patch", wallpaper_source)
 
     selected_themes = _selected_themes(options)
     values = _validate_options(options)
@@ -1390,10 +1436,12 @@ def _sync_assets(
 
         for key, filename in config["themes"].items():
             source = themes_source / filename
+            if options.get("feature_frontend_patch", True):
+                source = themes_source / "patch" / filename.replace("-UIX.yaml", ".yaml")
             selected = enabled and key in selected_themes
 
             rendered_content = (
-                _render_theme(source, values, group)
+                _render_cached(source, _file_hash(source), group, json.dumps({k: v for k, v in values.items() if group in k.split("_")}, sort_keys=True))
                 if selected
                 else None
             )
@@ -1434,13 +1482,9 @@ def _sync_assets(
             selected=filename in selected_wallpapers,
         )
 
-    _save_manifest(
-        manifest_path,
-        {
-            "themes": managed_themes,
-            "wallpapers": managed_wallpapers,
-        },
-    )
+    new_manifest = {"themes": managed_themes, "wallpapers": managed_wallpapers}
+    if not manifest_path.exists() or json.loads(manifest_path.read_text(encoding="utf-8")) != new_manifest:
+        _save_manifest(manifest_path, new_manifest)
 
     return changed
 
@@ -1469,6 +1513,12 @@ async def async_setup_entry(
     )
 
     options = dict(entry.options)
+    try:
+        from .extensions.frontend_patch import async_setup_patch
+        await async_setup_patch(hass, options.get("feature_frontend_patch", True))
+    except Exception:
+        _LOGGER.exception("ATC frontend patch registration failed; using UIX templates")
+        options["feature_frontend_patch"] = False
 
     try:
         changed = await hass.async_add_executor_job(
@@ -1490,17 +1540,21 @@ async def async_setup_entry(
         ) from err
 
     try:
-        await hass.services.async_call(
-            "frontend",
-            "reload_themes",
-            {},
-            blocking=True,
-        )
+        if changed:
+            await hass.services.async_call(
+                "frontend", "reload_themes", {}, blocking=True,
+            )
     except HomeAssistantError:
         _LOGGER.exception(
             "Die Dateien wurden synchronisiert, aber die Themes "
             "konnten nicht neu geladen werden."
         )
+
+    try:
+        from .extensions.rendering_notice import async_setup_notice
+        await async_setup_notice(hass, options.get("feature_frontend_patch", True))
+    except Exception:
+        _LOGGER.exception("ATC rendering notice registration failed")
 
     # Optional feature: failures must never prevent theme installation.
     try:
@@ -1661,6 +1715,13 @@ async def async_unload_entry(
     entry: ConfigEntry,
 ) -> bool:
     """Unload the integration."""
+    from .extensions.frontend_patch import async_disable_patch
+    async_disable_patch(hass)
+    try:
+        from .extensions.rendering_notice import async_disable_notice
+        async_disable_notice(hass)
+    except Exception:
+        _LOGGER.exception("ATC rendering notice removal failed")
     try:
         from .extensions.design_mode import async_unregister_design_mode_action
 

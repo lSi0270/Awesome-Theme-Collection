@@ -543,7 +543,7 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
     ) -> config_entries.ConfigFlowResult:
         """Show enabled areas and the available configuration steps."""
         options = self.config_entry.options
-        menu_options = ["areas"]
+        menu_options = ["areas", "rendering"]
 
         # Hide a theme family's configuration when both its themes are off.
         # Per-family lists are authoritative; older configurations may only
@@ -564,6 +564,36 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
             step_id="init",
             menu_options=menu_options,
         )
+
+    async def async_step_rendering(self, user_input=None):
+        options = dict(self.config_entry.options)
+        if user_input is not None:
+            enabled = bool(user_input["feature_frontend_patch"])
+            if enabled == options.get("feature_frontend_patch", True):
+                return self.async_create_entry(title="", data=options)
+            options["feature_frontend_patch"] = enabled
+            # Persist before displaying the restart choice, including if closed.
+            self.hass.config_entries.async_update_entry(self.config_entry, options=options)
+            await self.hass.config_entries.async_reload(self.config_entry.entry_id)
+            # Options are already persisted and applied; do not reload on flow completion.
+            self.automatic_reload = False
+            return await self.async_step_rendering_restart()
+        return self.async_show_form(step_id="rendering", data_schema=vol.Schema({
+            vol.Required("feature_frontend_patch", default=options.get("feature_frontend_patch", True)): selector.BooleanSelector(),
+        }))
+
+    async def async_step_rendering_restart(self, user_input=None):
+        return self.async_show_menu(
+            step_id="rendering_restart",
+            menu_options=["rendering_restart_now", "rendering_restart_later"],
+        )
+
+    async def async_step_rendering_restart_now(self, user_input=None):
+        await self.hass.services.async_call("homeassistant", "restart", {}, blocking=False)
+        return self.async_create_entry(title="", data=dict(self.config_entry.options))
+
+    async def async_step_rendering_restart_later(self, user_input=None):
+        return self.async_create_entry(title="", data=dict(self.config_entry.options))
 
     async def async_step_extras(
         self, user_input: dict[str, Any] | None = None,
@@ -1118,7 +1148,6 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
                     new_options[key] = value.strip().upper()
 
 
-            # Card design is stored now; its CSS implementation follows later.
             design_key = f"card_design_{group}"
             if card_data.get("reset_cards", False):
                 new_options[design_key] = "STANDARD"
@@ -1157,14 +1186,8 @@ class AwesomeThemeOptionsFlow(config_entries.OptionsFlowWithReload):
 
             return self.async_create_entry(title="", data=new_options)
 
-        # Schema mit Diagnoseprotokollierung erstellen
         try:
             schema = await self._group_schema(group)
-
-            _LOGGER.debug(
-                "ATC DEBUG: Schema für %s erfolgreich erstellt",
-                group,
-            )
 
             return self.async_show_form(
                 step_id=group,
